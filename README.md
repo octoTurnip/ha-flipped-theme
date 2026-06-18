@@ -4,10 +4,15 @@ with tweaks that blend some Material 3 and Liquid Glass elements.
 
 <img width="70%" alt="vision-light" src="https://github.com/octoTurnip/ha-flipped-theme/blob/main/assets/HA_Flipped_Preview.gif" />
 
+> [!WARNING]  
+> **Current theme is for Home Assistant version 2026.4.4!** <br/>
+> I haven't updated yet do to my jobs current recent workload, but rest assured... <br/>
+> An updated theme will be released soon.
+
 ## Installation
 
 > [!NOTE]
-> Currently waiting for HACS (Home Assistant Community Store) approval.
+> Currently waiting for HACS (Home Assistant Community Store) approval. <br/>
 > You will need to add as a repository until approved.
 
 **Prerequesits:**
@@ -26,9 +31,9 @@ frontend:
 
 2. *Install `HA Flipped Theme`*
 
-3. *Navigate to your Profile page and find the Theme dropdown`
+3. *Navigate to your Profile page and find the Theme dropdown*
 
-4. *Select one of the following themes: *
+4. *Select one of the following themes:*
     - `HA Flipped` | the default theme
     - `HA Flipped - NO MOD` | to use the theme without UIX modifications
 
@@ -87,23 +92,36 @@ That made it easier to make mine!
 
 ## Addons & Custom User Options!
 
-By creating helpers you can toggle specific options on or off. <br/>
-To create a helper, please do the following:
-  1. open settings <br/>
-  2. click on `Devices & services` <br/>
-  3. then `Helpers` on the bottom <br/>
-  4. click `+ Create helper` <br/>
+Here you can find ways to modify parts of this theme without having to modify the theme.yaml (and re-entering that change with every update). <br/>
+Some options make use of a helper entity, allowing you to toggle specific options on or off wenever you like.
 
 > [!NOTE]
-> If you would like to see more options added
-> create an issue and set the tag to `add option`
-> Make sure to add the path to the element if you know it.
+> If you would like to see more options added <br/>
+> create an issue and set the tag to `add option`. <br/>
+> Please add the path to the element if you know it!
+
+### Change the background picture(s)
+
+This theme uses a different photo for both **light** and **dark** mode. <br/>
+To change them to your own custom pictures, you will need upload them to your Home Assistant and change their names.
+  1. Using the method of your choice *(I use the Filebrowser addon)*, make a new folder in your `/config/www` folder called `ha-flipped`.
+  2. Upload your photos to this new folder.
+      > It is **not** mandatory to change both photos. <br/>
+      > If you only change the light mode photo, in dark mode the backround will still be the default [ha](https://github.com/octoTurnip/ha-flipped-theme/blob/main/assets/backgrounds/ha_flipped_dark.png). <br/>
+      > It is also recommended to save these pictures in `.png` format.
+  3. Rename the file(s):
+      - Name for the __Light Mode__ picture -> `ha_flipped_light`
+      - Name for the __Dark Mode__ picture -> `ha_flipped_dark`
+  4. Refresh the page or restart the mobile app (sometimes you might have to clear the cashe) and you should see your custom photo now.
 
 ### Hide the header
 
 If you dont want the header to be enabled or seen at all, you can create a helper to hide it with help from this theme!
-
-  5. find and select `Toggle` helper <br/>
+  1. open settings
+  2. click on `Devices & services`
+  3. then `Helpers` on the bottom
+  4. click `+ Create helper`
+  5. find and select `Toggle` helper
   6. for the name, copy and paste the following: `ha_flipped_navbar`
 
   Your options are: `on` = Show the header, `off` = Don't show the header.
@@ -111,9 +129,14 @@ If you dont want the header to be enabled or seen at all, you can create a helpe
 ### Hide the sidebar
 
 This is useful for a more "Kiosk" style feel.
-
+  1. open settings <br/>
+  2. click on `Devices & services` <br/>
+  3. then `Helpers` on the bottom <br/>
+  4. click `+ Create helper` <br/>
   5. find and select `Toggle` helper <br/>
   6. for the name, copy and paste the following: `ha_flipped_sidebar`
+
+  Your options are: `on` = Show the sidebar, `off` = Don't show the sidebar.
 
 # Shoutouts:
 
