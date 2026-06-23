@@ -1,0 +1,2291 @@
+########################
+#      HA Flipped      #
+#    By: octoTurnip    #
+# Material/Glass theme #
+########################
+
+# Flip Phone Cover Screen focused and mobile oriented theme
+# Material 3 theme based off color 1D518F, with tweaks
+# that blend some Material 3 and Liquid Glass elements
+
+# Shoutout to material-you-theme v5.0.10
+# and to homeassistant-visionos-theme v3.0
+
+.flipped-config-UIX: &uix-var-config
+  uix-theme: HA Flipped
+  uix-macros-yaml: |
+    haSwitch:
+      template: |
+        :host {
+          /* The Track */
+          --switch-width: 64px;
+          --switch-height: 28px;
+          /* The Handle(Thumb) */
+          --thumb-width: 38px; 
+          --thumb-height: 24px;
+          padding: 0 !important;
+        }
+
+        .mdc-switch {
+          width: var(--switch-width) !important;
+          height: var(--switch-height) !important;
+          padding: 0 !important;
+        }
+
+        .mdc-switch__track {
+          height: var(--switch-height) !important;
+          width: var(--switch-width) !important;
+          border-radius: var(--md-sys-shape-corner-full) !important;
+          border: none !important;
+          opacity: 1 !important;
+          transition: background-color 0.2s ease !important;
+        }
+
+        .mdc-switch__thumb-underlay {
+          top: 2px !important;
+          left: 3px !important;
+          width: var(--thumb-width) !important;
+          height: var(--thumb-height) !important;
+          transition: transform var(--md-sys-motion-expressive-spatial-default) !important;
+        }
+
+        .mdc-switch--checked .mdc-switch__thumb-underlay {
+          transform: translateX(20px) !important;
+        }
+        .mdc-switch--checked .mdc-switch__native-control {
+          transform: translateX(-20px) !important;
+        }
+
+        .mdc-switch__thumb {
+          height: var(--thumb-height) !important;
+          width: var(--thumb-width) !important;
+          border-radius: 12px !important; 
+          box-shadow: 0 3px 1px rgba(0,0,0,0.05), 0 4px 8px rgba(0,0,0,0.1) !important;
+          border: none !important;
+          /* Stop Material from turning it back into a circle/shrinking it */
+          transform: scale(1) !important;
+        }
+
+        .mdc-switch__track::after, 
+        mwc-ripple, 
+        .mdc-switch__ripple,
+        .mdc-switch__handle::after {
+          /* CLEANUP */
+          display: none !important;
+        }
+
+        .mdc-switch__native-control {
+          /* Interaction Logic */
+          width: var(--switch-width) !important;
+          height: var(--switch-height) !important;
+          top: -2px !important;
+          left: -3px !important;
+        }
+
+        .mdc-switch--checked .mdc-switch__thumb {
+          transform: scale(1) !important;
+        }
+    haSlider:
+      template: |
+        :host {
+          --thumb-width: 38px !important;
+          --thumb-height: 20px !important;
+          --ha-tooltip-background-color: none;
+          --ha-tooltip-line-height: 0px;
+          --wa-focus-ring: none;
+          padding: 0 12px;
+        }
+
+        #thumb {
+          border-radius: 24px !important;
+          border: none !important;
+          box-shadow: var(--md-sys-elevation-level2);
+          
+          /* Snap-back Bounce Transition */
+          transition: 
+            transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+            background-color 0.2s ease,
+            backdrop-filter 0.2s ease !important;
+        }
+
+        #slider:focus-visible #thumb,
+        #slider:has(~ #tooltip[open]) #thumb {
+          transform: scale(1.56, 1.47) !important;
+          background: rgba(255, 255, 255, 0.2) !important;
+          backdrop-filter: blur(1px) saturate(360%) !important;
+          -webkit-backdrop-filter: blur(1px) saturate(360%) !important;
+          box-shadow:
+            0 8px 20px rgba(0, 0, 0, 0.15),
+            inset 0 0 0 0.5px rgba(255, 255, 255, 0.5) !important;
+        }
+
+    haDropdown:
+      template: |
+        wa-popup div#menu {
+          background: var(--ha-card-background) !important;
+          backdrop-filter: blur(8px) saturate(180%);
+          box-shadow: var(--md-sys-elevation-level5) !important;
+        }
+    haDropdownItem:
+      template: |
+        :host([selected]) {
+          color: var(--md-sys-color-on-tertiary-container) !important;
+          background-color: var(--md-sys-color-tertiary-container) !important;
+          --icon-primary-color: var(--md-sys-color-on-tertiary-container) i!mportant;
+          border: none !important;
+        }
+        :host {
+          color: var(--md-sys-color-on-surface) !important;
+          --icon-primary-color: var(--md-sys-color-on-surface-variant) !important;
+          outline: none !important;
+        }
+    setBGabsolute:
+      template: |
+        :host {
+          background: var(--lovelace-background) !important;
+          position: absolute !important;
+          padding-left: var(--mdc-drawer-width);
+          inset-inline-start: 0;
+          width: -webkit-fill-available;
+        }
+        # div.toolbar {backdrop-filter: var(--app-header-backdrop-filter) !important;}
+    haFAB:
+      template: |
+        :host .mdc-fab {
+          --mdc-theme-secondary: rgba(from var(--md-sys-color-secondary-container) r g b / 0.5) !important;
+          --mdc-theme-on-secondary: var(--md-sys-color-on-secondary-container) !important;
+          backdrop-filter: blur(8px) saturate(180%);
+        }
+
+  uix-root-yaml: |
+    ha-dropdown $: |
+      {{ haDropdown() }}
+    ha-dropdown-item $: |
+      {{ haDropdownItem() }}
+
+    .: |
+      /* Mods for flip phone cover screens */
+        @media (max-height: 500px) {
+          .header {
+            display: none;
+            opacity: 0;
+          }
+          #view {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+          }
+        }
+        :not(.edit-mode) > #view {
+          padding-bottom: 64px !important;
+        }
+
+      /* fixes background photo on the main tab homescreen */
+        hui-view-background {position: fixed !important;}
+
+      /* Header, Buttons, and animations */
+        :host([scrolled]) :not(:has(ha-icon-button-arrow-prev)) .action-items,
+        :host([scrolled]) :not(:has(ha-icon-button-arrow-prev)) ha-menu-button,
+        :host([scrolled]) :not(:has(ha-icon-button-arrow-prev)) ha-icon-button-arrow-prev {
+          background: var(--md-sys-color-surface-container-highest);
+          border-radius: var(--md-sys-shape-corner-large);
+          transition: background, border-radius var(--md-sys-motion-expressive-effects-default) !important;
+        }
+        .action-items,
+        ha-menu-button,
+        ha-icon-button-arrow-prev {
+          transition: background, border-radius var(--md-sys-motion-expressive-effects-default) !important;
+        }
+        .header {
+          border-radius: var(--md-sys-shape-corner-large-bottom);
+          transition: border-radius, top var(--md-sys-motion-expressive-effects-default) !important;
+          --isScrolled: yes;
+        }
+        @media only screen and (orientation: portrait) {
+          :host([scrolled]) .header {
+            border-radius: var(--md-sys-shape-corner-large);
+            transition: border-radius, top var(--md-sys-motion-expressive-spatial-slow) !important;
+            top: 1% !important;
+            width: 95%;
+            transform: translate(2.5%);
+          }
+        }
+
+      /* edited from Material-You-Utilities 0.0.0 */
+        /* Option to hide navigation bar when not in edit mode */
+        :not(.edit-mode) > .header ha-tab-group {
+          height: min-content;
+          min-height: var(--header-height);
+          visibility: var(--navigation-bar-visibility, visible);
+        }
+
+        /* Make tabs full width and remove bottom border */
+        ha-tab-group::part(tabs) {
+          justify-content: space-evenly;
+          border-bottom: 0;
+        }
+        
+        /* Display view tab contents vertically and calculate width to fill entire toolbar */
+        ha-tab-group-tab {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          justify-content: center;
+          height: 100% !important;
+          min-width: 56px;
+          max-width: 174px;
+          min-height: var(--header-height);
+          overflow: hidden;
+          -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Remove tab padding, icon justify center, and remove tap highlight color */
+        ha-tab-group-tab::part(base) {
+          justify-content: center;
+          padding: 0px !important;
+          outline: none;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Add background and color current view icon */
+        ha-tab-group-tab ha-icon::before {
+          content: '';
+          position: absolute;
+          height: 32px;
+          width: 56px;
+          border-radius: var(--md-sys-shape-corner-full);
+          background: rgba(from var(--md-sys-color-secondary-container) r g b / 0.5);
+          transition: transform var(--md-sys-motion-expressive-spatial-fast);
+          transform: scaleX(0);
+        }
+        ha-tab-group-tab[active] ha-icon::before {
+          transform: scaleX(1);
+        }
+        ha-tab-group-tab[active] ha-icon {
+          color: var(--md-sys-color-on-secondary-container);
+        }
+
+        ha-tab-group-tab[active] ha-icon {
+          color: var(--md-sys-color-on-secondary-container);
+        }
+
+        /* Prevent edit mode icon from shrinking on small width displays */
+        ha-svg-icon {
+          min-width: 24px;
+        }
+
+        /* Reduce height of edit mode view icons */
+        ha-tab-group-tab[active] .edit-icon.view {
+          align-items: center;
+          height: 32px;
+          z-index: 1;
+        }
+        
+        /* View icon display centering and inactive color */
+        ha-icon {
+          height: 32px;
+          width: 56px;
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        /* Tabs with no icon */
+        ha-tab-group-tab:not(:has(ha-icon))::part(base) {
+          color: var(--md-sys-color-on-surface-variant);
+          margin: auto;
+          text-wrap-mode: wrap;
+          text-align: center;
+        }
+        ha-tab-group-tab[active]:not(:has(ha-icon))::part(base) {
+          color: var(--md-sys-color-primary);
+        }
+
+        /* Make edit mode current view tab fit all buttons */
+        .edit-mode ha-tab-group-tab[active] {
+          min-width: fit-content;
+        }
+
+        /* View label */
+        ha-tab-group-tab:has(ha-icon)::after {
+          content: attr(aria-label);
+          text-transform: none;
+          text-wrap: wrap;
+          text-align: center;
+          margin: 0 auto;
+          font-weight: var(--md-ref-typeface-weight-medium);
+          font-size: var(--md-sys-typescale-label-medium-size);
+          line-height: var(--md-sys-typescale-label-medium-line-height);
+          letter-spacing: var(--md-sys-typescale-label-small-tracking);
+          overflow: hidden;
+          color: var(--md-sys-color-on-surface-variant);
+          display: var(--navbar-label-display, flex);
+          align-items: flex-start;
+        }
+        ha-tab-group-tab[active]:has(ha-icon)::after {
+          color: var(--md-sys-color-secondary);
+        }
+
+      /* Custom User Options */
+        /* Show/Hide the NavBar */
+        .header {
+          {{'display: none !important' if is_state('input_boolean.ha_flipped_navbar','off')}};
+        }
+
+  uix-card-yaml: |
+    "$ ha-fab $": |
+      {{ haFAB() }}
+    ha-backup-config-data $ ha-switch $: |
+      {{ haSwitch() }}
+    ha-backup-config-agents $ ha-switch $: |
+      {{ haSwitch() }}
+    ha-switch $: |
+      {{ haSwitch() }}
+    mmp-media-controls $ ha-slider $: |
+      {{ haSlider() }}
+    hui-entities-toggle $ ha-switch $: |
+      {{ haSwitch() }}
+    hui-card-features $ hui-card-feature $:
+      "* $":
+        ha-control-select-menu $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+    ha-select $:
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-dropdown $: |
+      {{ haDropdown() }}
+    ha-dropdown-item $: |
+      {{ haDropdownItem() }}
+    ha-slider $: |
+      {{ haSlider() }}
+
+    # Custom "just-toggle" class #
+    # also set in 'uix-row-yaml' #
+    hui-entities-card $: |
+      {% if config.entities[0].uix.class == 'just-toggle' %}
+        :host { flex: none !important; }
+      {% endif %}
+
+    .: |
+      /* Headding card backgrounds */
+        :host(hui-heading-card) ha-card {
+          .content {
+            background: var(--ha-card-background);
+            backdrop-filter: var(--ha-card-backdrop-filter, blur(8px));
+            border-radius: var(--md-sys-shape-corner-small);
+            color: var(--md-sys-color-on-surface);
+            padding: 4px;
+            min-width: auto;
+          }
+        }
+
+      /* fix hui-grid-card centering problem */
+        hui-grid-card {height: inherit !important;}
+
+      /* Buttons */
+        :host([appearance~="filled"]) button.button {
+          background: rgba(from var(--md-sys-color-secondary-container) r g b / 0.5) !important;
+          color: var(--md-sys-color-on-secondary-container) !important;
+          backdrop-filter: blur(8px);
+        }
+
+      /* Rotating fan icons */
+        ha-card header icon ha-state-icon[data-domain='fan'][data-state='on'],
+        ha-card ha-tile-container ha-tile-icon[data-domain='fan'][data-state='on'] {
+          animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+
+      /* Bubble Card mods */
+        .bubble-header .bubble-background {
+          --bubble-accent-color: var(--md-sys-color-on-primary);
+          background: var(--md-sys-color-primary);
+        }
+        .bubble-name-container {
+          gap: 4px;
+          .bubble-name, .bubble-state {
+            opacity: 1 !important;
+            background: var(--ha-card-background);
+            border-radius: var(--bubble-border-radius);
+            padding: 1px 4px;
+            width: fit-content;
+            color: var(--md-sys-color-on-surface);
+          }
+        }
+        .bubble-close-button.close-pop-up {
+          background: var(--md-sys-color-primary);
+          .bubble-close-icon {
+            color: var(--md-sys-color-on-primary);
+          }
+        }
+        .bubble-sub-button.is-select.background-on,
+        .background-on {
+          background: var(--md-sys-color-inverse-surface);
+          color: var(--md-sys-color-inverse-on-surface);
+        }
+        .bubble-sub-button-slider .bubble-range-fill {
+          background: var(--md-sys-color-on-tertiary) !important;
+        }
+        .bubble-sub-button-slider .bubble-range-value {
+          color: var(--md-sys-color-tertiary-container);
+          font-weight: var(--md-ref-typeface-weight-bold);
+          background: var(--md-sys-color-on-tertiary-container);
+          border-radius: inherit;
+          height: 26px !important;
+        }
+        ha-icon[class="bubble-dropdown-arrow"] {--bubble-accent-color: transparent !important;}
+
+      /* modified from VisionOS Theme */
+        ha-card:not([outlined]) {
+          backdrop-filter: unset !important;
+        }
+        ha-card:not([outlined])::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          z-index: -1;
+          pointer-events: none;
+          border-radius: var(--ha-card-border-radius); /* changed */
+          transform: translate3d(0, 0, 0); /* added for beter performance */
+        }
+        :host(hui-heading-card) ha-card {
+          background: none !important;
+          backdrop-filter: none !important;
+        }
+        :host(hui-heading-card) ha-card::before {
+          content: none !important;
+        }
+
+        /* Energy dashboard */
+        .mdc-data-table,
+        .mdc-data-table__row,
+        .mdc-data-table__header-cell,
+        ha-sankey-chart {
+          background: none !important;
+        }
+
+        /* Markdown card with text_only */
+        ha-card.text-only {
+          background: none !important;
+          backdrop-filter: none !important;
+          overflow: visible;
+        }
+        ha-card.text-only::before {
+          content: none !important;
+        }
+
+        /* Mushroom title card */
+        :host(mushroom-title-card) ha-card {
+          background: none !important;
+          backdrop-filter: none !important;
+        }
+        :host(mushroom-title-card) ha-card::before {
+          content: none !important;
+        }
+
+        /* Mushroom chips card */
+        :host(mushroom-chips-card) ha-card {
+          background: none !important;
+          backdrop-filter: none !important;
+          box-shadow: none !important;
+        }
+
+  uix-row-yaml: |
+    ha-slider $: |
+      {{ haSlider() }}
+    hui-generic-entity-row ha-entity-toggle $ ha-switch $: |
+      {{ haSwitch() }}
+    ha-select $:
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+
+    # Custom "just-toggle" class #
+    # also set in 'uix-card-yaml' #
+    hui-generic-entity-row $: |
+      {% if config.uix.class == 'just-toggle' %}
+        .info { 
+          display: none;
+          border: 1px solid green;
+        }
+        state-badge { 
+          display: none;
+          border: 1px solid yellow;
+        }
+      {% endif %}
+
+  uix-drawer-yaml: |
+    .: |
+      .mdc-drawer {
+        background: var(--sidebar-background-color) !important;
+        backdrop-filter: blur(8px);
+        border: unset !important;
+        border-radius: 0 !important;
+      }
+      @media only screen and (orientation: portrait) {
+        .mdc-drawer {
+          backdrop-filter: blur(8px) saturate(180%);
+          border-radius: var(--md-sys-shape-corner-large) !important;
+          width: 80vw !important;
+          top: 1% !important;
+          height: 98% !important;
+          margin-left: 3%;
+        }
+        .mdc-drawer--modal + .mdc-drawer-scrim {backdrop-filter: blur(8px);}
+      }
+
+  uix-sidebar-yaml: |
+    .: |
+      @keyframes pulse {
+        0% { opacity: 0.8; transform: scale(0.2); }
+        80% { opacity: 0; transform: scale(1.2); }
+        100% { opacity: 0; transform: scale(2.2); }
+      }
+      @keyframes ping {
+        0% {box-shadow: 0 0 0 0 rgba(from var(--accent-color) r g b / 0.7);}
+        70% {box-shadow: 0 0 0 5px transparent;}
+        100% {box-shadow: 0 0 0 0 transparent;}
+      }
+
+      :host {
+        background: none !important;
+      }
+      .panels-list {
+        @media only screen and (orientation: portrait) { height: calc(100vh - var(--header-height) - 2%) !important;}
+        ha-md-list.after-spacer {outline: 1px solid var(--divider-color);}
+      }
+      ha-md-list {scrollbar-width: none !important;}
+      :host([expanded]) ha-md-list-item {width: auto !important;}
+      ha-md-list-item.selected {box-shadow: var(--md-sys-elevation-level2);}
+
+      div.panels-list ha-md-list.after-spacer ha-md-list-item span.badge {box-shadow: var(--md-sys-elevation-level2);}
+      div.panels-list ha-md-list.after-spacer ha-md-list-item span.badge:is([slot=end]) {
+        animation: ping 2s ease 0s infinite normal;
+      }
+
+      /* Custom User Options */
+        /* Show/Hide the Sidebar */
+        :host {
+          {{'display: none !important' if is_state('input_boolean.ha_flipped_sidebar','off')}};
+        }
+
+  uix-more-info-yaml: |
+    # Sliders/Switches/Dropdowns in pop-ups #
+      ha-more-info-info $:
+        state-card-content $:
+          state-card-input_number $ ha-slider $: |
+            {{ haSlider() }}
+          state-card-number $ ha-slider $: |
+            {{ haSlider() }}
+          state-card-input_select $:
+            ha-control-select-menu $:
+              ha-dropdown $: |
+                {{ haDropdown() }}
+              ha-dropdown-item $: |
+                {{ haDropdownItem() }}
+          state-card-toggle $ ha-entity-toggle $ ha-switch $: |
+            {{ haSwitch() }}
+        more-info-content $:
+          "* $":
+            ha-service-control $ ha-selector $:
+              "* $":
+                ha-slider $: |
+                  {{ haSlider() }}
+            ha-switch $: |
+              {{ haSwitch() }}
+            ha-control-select-menu $:
+              ha-dropdown $: |
+                {{ haDropdown() }}
+              ha-dropdown-item $: |
+                {{ haDropdownItem() }}
+            ha-dropdown $: |
+              {{ haDropdown() }}
+            ha-dropdown-item $: |
+              {{ haDropdownItem() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+
+    # Switches in settings pop-ups #
+      ha-more-info-settings $:
+        entity-registry-settings $ entity-registry-settings-editor $ ha-switch $: |
+          {{ haSwitch() }}
+        entity-settings-helper-tab $ entity-registry-settings-editor $ ha-switch $: |
+          {{ haSwitch() }}
+      ha-more-info-view-voice-assistants $ entity-voice-settings $ ha-switch $: |
+        {{ haSwitch() }}
+
+    # Bottom sheet handle #
+      "$ ha-bottom-sheet $": |
+        wa-drawer#drawer div.handle-wrapper div.handle::after {box-shadow: var(--md-sys-elevation-level3) !important;}
+
+    # Fullscreen bottom sheet for Cover Screens #
+      "$": |
+        @media (max-height: 500px) {
+          ha-bottom-sheet {
+            --ha-bottom-sheet-max-height: none !important;
+            --ha-bottom-sheet-height: 100vh !important;
+            --ha-bottom-sheet-border-radius: 0 !important;
+          }
+        }
+
+    # Modify footer in update pop-ups to make ha-switch more visible #
+      ha-more-info-info $ more-info-content $ more-info-update $ div.footer: |
+        .footer {
+          --ha-dialog-surface-background: var(--ha-card-background);
+          backdrop-filter: blur(8px) saturate(180%);
+          --divider-color: var(--md-sys-color-outline);
+        }
+      div.content-wrapper: |
+        .fade-bottom,
+        .fade-top {
+          background: transparent !important;
+        }
+
+  uix-profile-yaml: |
+    "* $":
+      hass-tabs-subpage $: |
+        :host(hass-tabs-subpage) {
+          background: var(--lovelace-background) !important;
+          position: absolute;
+          padding-left: var(--mdc-drawer-width);
+          inset-inline-start: 0;
+          width: -webkit-fill-available;
+        }
+        :host([narrow]) .toolbar {
+          background: none;
+        }
+        #tabbar.bottom-bar {
+          background: transparent !important;
+          backdrop-filter: blur(8px);
+        }
+        div.toolbar slot div.toolbar-content ha-menu-button {
+          margin: 0;
+          background-color: var(--sidebar-background-color);
+          backdrop-filter: blur(8px);
+          border-radius: 100px;
+          z-index: 5;
+        }
+        :host([narrow]) .container {
+          height: calc(100% - var(--safe-area-inset-top,0px));
+          position: absolute;
+          top: 0;
+        }
+        div.toolbar slot div.toolbar-content div.main-title,
+        div.toolbar slot div.toolbar-content div#toolbar-icon {
+          display: none !important;
+        }
+    ha-profile-section-general $:
+      "* $":
+        ha-switch $: |
+          {{ haSwitch() }}
+        ha-select $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+
+  uix-config-yaml: |
+    cloud-login-panel $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-config-section $ div.content: &uix-config-headerAndIntro
+        div.header: |
+          .header {
+            background: var(--ha-card-background);
+            backdrop-filter: blur(8px);
+            border-radius: var(--ha-card-border-radius);
+            padding: 10px;
+            width: fit-content !important;
+            opacity: 1 !important;
+          }
+        div.together div.intro: |
+          .intro {
+            background: var(--ha-card-background);
+            backdrop-filter: blur(8px);
+            border-radius: var(--ha-card-border-radius);
+            padding: 10px;
+            width: fit-content !important;
+            opacity: 1 !important;
+            margin-bottom: 20px !important;
+          }
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    cloud-register $ hass-subpage $: |
+      {{ setBGabsolute() }}
+
+    ha-config-integrations-dashboard $:
+      hass-tabs-subpage $: |
+        {{ setBGabsolute() }}
+      ha-fab $: |
+        {{ haFAB() }}
+      ha-integration-overflow-menu $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+      ha-config-flow-card $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-config-integration-page $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      hass-subpage div.container div.header: &uix-config-header |
+        .header {
+          background: var(--ha-card-background);
+          backdrop-filter: var(--ha-card-backdrop-filter);
+          border-radius: var(--ha-card-border-radius);
+          padding: 10px;
+        }
+      ha-config-entry-row $:
+        ha-md-list $: |
+          :host {
+            background: var(--ha-card-background) !important;
+            backdrop-filter: blur(8px);
+          }
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+        ha-config-entry-device-row $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-config-devices-dashboard $:
+      ha-fab $: |
+        {{ haFAB() }}
+      ha-integration-overflow-menu $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+      hass-tabs-subpage-data-table $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+    ha-config-device-page $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-device-entities-card $:
+        hui-number-entity-row $:
+          ha-slider $: |
+            {{ haSlider() }}
+        hui-toggle-entity-row $:
+          ha-entity-toggle $:
+            ha-switch $: |
+              {{ haSwitch() }}
+        hui-select-entity-row $:
+          ha-select $:
+            ha-dropdown $: |
+              {{ haDropdown() }}
+            ha-dropdown-item $: |
+              {{ haDropdownItem() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-config-entities $:
+      ha-fab $: |
+        {{ haFAB() }}
+      ha-integration-overflow-menu $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+      hass-tabs-subpage-data-table $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+    ha-config-helpers $:
+      ha-fab $: |
+        {{ haFAB() }}
+      ha-integration-overflow-menu $:
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+      hass-tabs-subpage-data-table $:
+        ha-data-table $ ha-icon-overflow-menu $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+
+    ha-automation-picker $:
+      ha-fab $: |
+        {{ haFAB() }}
+      hass-tabs-subpage-data-table $:
+        hass-tabs-subpage ha-data-table $:
+          ha-entity-toggle $:
+            ha-switch $: |
+              {{ haSwitch() }}
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-automation-editor $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-scene-dashboard $:
+      ha-fab $: |
+        {{ haFAB() }}
+      hass-tabs-subpage-data-table $:
+        ha-data-table $ ha-icon-overflow-menu $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+    ha-scene-editor $:
+      ha-fab $: |
+        {{ haFAB() }}
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-alert $: |
+        .issue-type {
+          background: var(--ha-card-background);
+          backdrop-filter: blur(8px);
+          border-radius: var(--ha-card-border-radius);
+          padding: 10px;
+        }
+      ha-config-section $ div.content: *uix-config-headerAndIntro
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-script-picker $:
+      ha-fab $: |
+        {{ haFAB() }}
+      hass-tabs-subpage-data-table $:
+        ha-data-table $ ha-icon-overflow-menu $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+    ha-script-editor $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-fab $: |
+        {{ haFAB() }}
+      ha-dropdown $: |
+        {{ haDropdown() }}
+      ha-dropdown-item $: |
+        {{ haDropdownItem() }}
+    ha-blueprint-overview $:
+      ha-fab $: |
+        {{ haFAB() }}
+      hass-tabs-subpage-data-table $:
+        ha-data-table $ ha-icon-overflow-menu $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+        ha-dropdown $: |
+          {{ haDropdown() }}
+        ha-dropdown-item $: |
+          {{ haDropdownItem() }}
+
+    ha-config-areas-dashboard $:
+      hass-tabs-subpage $: |
+        {{ setBGabsolute() }}
+      ha-fab $: |
+        {{ haFAB() }}
+    ha-config-labels $ ha-fab $: |
+      {{ haFAB() }}
+    ha-config-zone $ ha-fab $: |
+      {{ haFAB() }}
+
+    ha-config-apps-installed $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-fab $: |
+        {{ haFAB() }}
+    ha-config-apps-available $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-app-dashboard $:
+      hass-tabs-subpage $: |
+        {{ setBGabsolute() }}
+      supervisor-app-info-tab $ supervisor-app-info $ ha-switch $: |
+        {{ haSwitch() }}
+      supervisor-app-config-tab $ supervisor-app-config $:
+        ha-switch $: |
+          {{ haSwitch() }}
+        ha-form $ ha-selector $:
+          ha-selector-boolean#selector $:
+            ha-switch $: |
+              {{ haSwitch() }}
+
+    ha-config-lovelace-dashboards $ ha-fab $: |
+      {{ haFAB() }}
+
+    ha-config-voice-assistants-assistants $:
+      hass-tabs-subpage $: |
+        {{ setBGabsolute() }}
+      assist-pref $ ha-switch $: |
+        {{ haSwitch() }}
+    ha-config-voice-assistants-expose $ ha-fab $: |
+      {{ haFAB() }}
+
+    matter-config-dashboard $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-fab $: |
+        {{ haFAB() }}
+
+    thread-config-panel $ hass-subpage $: |
+      {{ setBGabsolute() }}
+
+    bluetooth-config-dashboard $ hass-subpage $: |
+      {{ setBGabsolute() }}
+
+    ha-config-tags $ ha-fab $: |
+      {{ haFAB() }}
+
+    ha-config-person $:
+      hass-tabs-subpage $: |
+        {{ setBGabsolute() }}
+      ha-config-section $ div.container div.header: *uix-config-header
+      ha-fab $: |
+        {{ haFAB() }}
+    ha-config-users $ ha-fab $: |
+      {{ haFAB() }}
+
+    ha-config-system-navigation $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-section-general $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-section-updates $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-repairs-dashboard $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-backup-overview $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-fab $: |
+        {{ haFAB() }}
+    ha-config-backup-settings $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-backup-backups $ ha-fab $: |
+      {{ haFAB() }}
+    ha-config-section-analytics $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-config-analytics $ ha-analytics $ ha-switch $: |
+        {{ haSwitch() }}
+    ha-config-section-ai-tasks $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-labs $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-section-network $:
+      hass-subpage $: |
+        {{ setBGabsolute() }}
+      ha-config-url-form $ ha-switch $: |
+        {{ haSwitch() }}
+    ha-config-section-storage $ hass-subpage $: |
+      {{ setBGabsolute() }}
+    ha-config-hardware $ hass-subpage $: |
+      {{ setBGabsolute() }}
+
+    ha-panel-developer-tools $: |
+      {{ setBGabsolute() }}
+
+    ha-config-info $ hass-subpage $: |
+      {{ setBGabsolute() }}
+
+  uix-top-app-bar-fixed-yaml: |
+    ha-dropdown $: |
+      {{ haDropdown() }}
+    ha-dropdown-item $: |
+      {{ haDropdownItem() }}
+
+    .: |
+      :host {
+        background: var(--lovelace-background) !important;
+        position: absolute;
+        padding-left: var(--mdc-drawer-width);
+        inset-inline-start: 0;
+        width: -webkit-fill-available;
+      }
+      .mdc-top-app-bar {
+        background-color: var(--sidebar-background-color);
+        backdrop-filter: blur(8px);
+      }
+
+  uix-dialog-yaml: |
+    div.notifications: |
+      .notifications {
+        background: unset !important;
+      }
+    ha-header-bar $: |
+      header.mdc-top-app-bar {
+        background: unset !important;
+      }
+
+    ha-switch $: |
+      {{ haSwitch() }}
+
+    hui-card-element-editor $:
+      "* $":
+        # entities-card
+        ha-switch $: |
+          {{ haSwitch() }}
+        # entities-card header/footer
+        hui-sub-element-editor $:
+          "* $":
+            "* $":
+              ha-switch $: |
+                {{ haSwitch() }}
+        # button-card
+        ha-form $:
+          ha-form-grid $:
+            ha-form $:
+              ha-selector $:
+                ha-selector-boolean $:
+                  ha-switch $: |
+                    {{ haSwitch() }}
+              # graph-card
+              ha-form-grid $:
+                ha-form $:
+                  ha-selector $:
+                    ha-selector-boolean $:
+                      ha-switch $: |
+                        {{ haSwitch() }}
+          # tile-card
+          ha-form-expandable $:
+            ha-form $:
+              ha-form-grid $:
+                ha-form $:
+                  ha-selector $:
+                    ha-selector-boolean $:
+                      ha-switch $: |
+                        {{ haSwitch() }}
+              ha-selector $:
+                ha-selector-boolean $:
+                  ha-switch $: |
+                    {{ haSwitch() }}
+        # vertical-stack-card (bubble-card)
+        hui-card-element-editor $:
+          "* $":
+            ha-switch $: |
+              {{ haSwitch() }}
+            # sub-menus
+            ha-form $:
+              ha-selector $:
+                ha-selector-boolean $:
+                  ha-switch $: |
+                    {{ haSwitch() }}
+              ha-form-grid $:
+                ha-form $:
+                  ha-selector $:
+                    ha-selector-boolean $:
+                      ha-switch $: |
+                        {{ haSwitch() }}
+            # sub-sub-menus
+            hui-sub-element-editor $:
+              "* $":
+                "* $":
+                  ha-form $:
+                    ha-form-grid $:
+                      ha-form $:
+                        ha-selector $:
+                          ha-selector-boolean $:
+                            ha-switch $: |
+                              {{ haSwitch() }}
+        # custom-features-card
+        ha-selector $:
+          ha-selector-boolean $:
+            ha-switch $: |
+              {{ haSwitch() }}
+        custom-features-row-editor $:
+          ha-selector $:
+            ha-selector-boolean $:
+              ha-switch $: |
+                {{ haSwitch() }}
+
+    ha-select $ ha-dropdown-item $: |
+      {{ haDropdownItem() }}
+
+    ha-media-player-toggle $:
+      ha-switch $: |
+        {{ haSwitch() }}
+
+    step-flow-form $ ha-form $:
+      ha-selector $:
+        ha-selector-boolean $ ha-switch $: |
+          {{ haSwitch() }}
+        ha-selector-select $ ha-select $:
+          ha-dropdown $: |
+            {{ haDropdown() }}
+          ha-dropdown-item $: |
+            {{ haDropdownItem() }}
+      ha-form-integer $ ha-slider $: |
+        {{ haSlider() }}
+
+  uix-developer-tools-yaml: |
+    .: |
+      div.header {
+        --scrolled: no;
+        {% set isScrolled = "no" %};
+      }
+
+.flipped-config-ha-resources: &har-config
+  ### https://github.com/home-assistant/frontend/blob/dev/src/resources/theme/color/semantic.globals.ts
+  ### last synced with: #591057b on Apr 20, 2026
+  ha-color-focus: yellow #var(--ha-color-neutral-60)
+
+  # /* text */
+  ha-color-text-primary: var(--primary-text-color) # var(--ha-color-neutral-05)
+  ha-color-text-secondary: var(--secondary-text-color) # var(--ha-color-neutral-40)
+  ha-color-text-disabled: var(--disabled-text-color) # var(--ha-color-neutral-60)
+  ha-color-text-link: var(--link-text-color) # var(--ha-color-primary-40)
+
+  # ha-color-text-primary-inverted: yellow #var(--ha-color-white)
+  # ha-color-text-secondary-inverted: yellow #var(--ha-color-neutral-20)
+
+  # /* border primary */
+  # ha-color-border-primary-quiet: yellow #var(--ha-color-primary-90)
+  # ha-color-border-primary-normal: yellow #var(--ha-color-primary-70)
+  # ha-color-border-primary-loud: yellow #var(--ha-color-primary-40)
+
+  # /* border neutral */
+  # ha-color-border-neutral-quiet: var(--ha-color-neutral-90) # set in "vars" border section
+  # ha-color-border-neutral-normal: var(--ha-color-neutral-60) # set in "vars" border section
+  # ha-color-border-neutral-loud: var(--ha-color-neutral-40) # set in "vars" border section
+
+  # /* border danger */
+  # ha-color-border-danger-quiet: yellow #var(--ha-color-red-90)
+  # ha-color-border-danger-normal: yellow #var(--ha-color-red-70)
+  # ha-color-border-danger-loud: yellow #var(--ha-color-red-40)
+
+  # /* border warning */
+  # ha-color-border-warning-quiet: yellow #var(--ha-color-orange-90)
+  # ha-color-border-warning-normal: yellow #ar(--ha-color-orange-70)
+  # ha-color-border-warning-loud: yellow #var(--ha-color-orange-40)
+
+  # /* border success */
+  # ha-color-border-success-quiet: yellow #var(--ha-color-green-90)
+  # ha-color-border-success-normal: yellow #var(--ha-color-green-70)
+  # ha-color-border-success-loud: yellow #var(--ha-color-green-40)
+
+  # /* fill primary quiet */
+  ha-color-fill-primary-quiet-resting: var(--md-sys-color-tertiary-container) #var(--ha-color-primary-95)
+  ha-color-fill-primary-quiet-hover: rgba(from var(--md-sys-color-on-surface) r g b / 0.1) #var(--ha-color-primary-90)
+  ha-color-fill-primary-quiet-active: var(--md-sys-color-primary-container) #var(--ha-color-primary-95)
+
+  # /* fill primary normal */
+  ha-color-fill-primary-normal-resting: var(--md-sys-color-primary-container) # selected item #################
+  ha-color-fill-primary-normal-hover: var(--md-sys-color-surface-container) # var(--ha-color-primary-80)
+  ha-color-fill-primary-normal-active: var(--md-sys-color-primary-container) # var(--ha-color-primary-90)
+
+  # /* fill primary loud */
+  ha-color-fill-primary-loud-resting: var(--md-sys-color-primary-container) #var(--ha-color-primary-40)
+  ha-color-fill-primary-loud-hover: rgba(from var(--md-sys-color-primary-container) r g b / 0.5) #var(--ha-color-primary-30)
+  ha-color-fill-primary-loud-active: var(--md-sys-color-primary-container) #var(--ha-color-primary-40)
+
+  # /* fill neutral quiet */
+  # ha-color-fill-neutral-quiet-resting: var(--md-sys-color-surface-container) #var(--ha-color-neutral-95)
+  ha-color-fill-neutral-quiet-hover: transparent #var(--ha-color-neutral-90)
+  # ha-color-fill-neutral-quiet-active: yellow #var(--ha-color-neutral-95)
+
+  # /* fill neutral normal */
+  ha-color-fill-neutral-normal-resting: rgba(from var(--md-sys-color-on-surface) r g b / 0.1) #var(--ha-color-neutral-90)
+  ha-color-fill-neutral-normal-hover: transparent #var(--ha-color-neutral-80)
+  ha-color-fill-neutral-normal-active: rgba(from var(--md-sys-color-on-surface) r g b / 0.1) #var(--ha-color-neutral-90)
+
+  # /* fill neutral loud */
+  # ha-color-fill-neutral-loud-resting: yellow #var(--ha-color-neutral-40)
+  # ha-color-fill-neutral-loud-hover: yellow #var(--ha-color-neutral-30)
+  # ha-color-fill-neutral-loud-active: yellow #var(--ha-color-neutral-40)
+
+  # /* fill disabled quiet */
+  # ha-color-fill-disabled-quiet-resting: yellow #var(--ha-color-neutral-95)
+  # ha-color-fill-disabled-quiet-hover: yellow #var(--ha-color-neutral-90)
+
+  # /* fill disabled normal */
+  # ha-color-fill-disabled-normal-resting: var(--md-sys-color-surface-container) #var(--ha-color-neutral-95)
+  # ha-color-fill-disabled-normal-hover: yellow #var(--ha-color-neutral-90)
+
+  # /* fill disabled loud */
+  # ha-color-fill-disabled-loud-resting: yellow #var(--ha-color-neutral-80)
+  # ha-color-fill-disabled-loud-hover: yellow #var(--ha-color-neutral-70)
+
+  # /* fill danger quiet */
+  # ha-color-fill-danger-quiet-resting: yellow #var(--ha-color-red-95)
+  # ha-color-fill-danger-quiet-hover: yellow #var(--ha-color-red-90)
+  # ha-color-fill-danger-quiet-active: yellow #var(--ha-color-red-95)
+
+  # /* fill danger normal */
+  # ha-color-fill-danger-normal-resting: yellow #var(--ha-color-red-90)
+  # ha-color-fill-danger-normal-hover: yellow #var(--ha-color-red-80)
+  # ha-color-fill-danger-normal-active: yellow #var(--ha-color-red-90)
+
+  # /* fill danger loud */
+  # ha-color-fill-danger-loud-resting: yellow #var(--ha-color-red-50)
+  # ha-color-fill-danger-loud-hover: yellow #var(--ha-color-red-40)
+  # ha-color-fill-danger-loud-active: yellow #var(--ha-color-red-50)
+
+  # /* fill warning quiet */
+  # ha-color-fill-warning-quiet-resting: yellow #var(--ha-color-orange-95)
+  # ha-color-fill-warning-quiet-hover: yellow #var(--ha-color-orange-90)
+  # ha-color-fill-warning-quiet-active: yellow #var(--ha-color-orange-95)
+
+  # /* fill warning normal */
+  # ha-color-fill-warning-normal-resting: yellow #var(--ha-color-orange-90)
+  # ha-color-fill-warning-normal-hover: yellow #var(--ha-color-orange-80)
+  # ha-color-fill-warning-normal-active: yellow #var(--ha-color-orange-90)
+
+  # /* fill warning loud */
+  # ha-color-fill-warning-loud-resting: yellow #var(--ha-color-orange-70)
+  # ha-color-fill-warning-loud-hover: yellow #var(--ha-color-orange-50)
+  # ha-color-fill-warning-loud-active: yellow #var(--ha-color-orange-70)
+
+  # /* fill success quiet */
+  # ha-color-fill-success-quiet-resting: yellow #var(--ha-color-green-95)
+  # ha-color-fill-success-quiet-hover: yellow #var(--ha-color-green-90)
+  # ha-color-fill-success-quiet-active: yellow #var(--ha-color-green-95)
+
+  # /* fill success normal */
+  # ha-color-fill-success-normal-resting: yellow #var(--ha-color-green-90)
+  # ha-color-fill-success-normal-hover: yellow #var(--ha-color-green-80)
+  # ha-color-fill-success-normal-active: yellow #var(--ha-color-green-90)
+
+  # /* fill success loud */
+  # ha-color-fill-success-loud-resting: yellow #var(--ha-color-green-50)
+  # ha-color-fill-success-loud-hover: yellow #var(--ha-color-green-40)
+  # ha-color-fill-success-loud-active: yellow #var(--ha-color-green-50)
+
+  # /* on primary */
+  ha-color-on-primary-quiet: var(--md-sys-color-on-tertiary-container) #var(--ha-color-primary-50
+  ha-color-on-primary-normal: var(--md-sys-color-on-primary-container) #var(--ha-color-primary-40)
+  ha-color-on-primary-loud: var(--md-sys-color-on-primary-container) #var(--white-color)
+
+  # /* on neutral */
+  # ha-color-on-neutral-quiet: yellow #var(--ha-color-neutral-50)
+  # ha-color-on-neutral-normal: yellow #var(--ha-color-neutral-40)
+  # ha-color-on-neutral-loud: yellow #var(--white-color)
+
+  # /* on disabled */
+  # ha-color-on-disabled-quiet: yellow #var(--ha-color-neutral-80)
+  # ha-color-on-disabled-normal: yellow #var(--md-sys-color-on-surface-variant) #var(--ha-color-neutral-70)
+  # ha-color-on-disabled-loud: yellow #var(--ha-color-neutral-95)
+
+  # /* on danger */
+  # ha-color-on-danger-quiet: yellow #var(--ha-color-red-50)
+  # ha-color-on-danger-normal: yellow #var(--ha-color-red-40)
+  # ha-color-on-danger-loud: yellow #var(--white-color)
+
+  # /* on warning */
+  # ha-color-on-warning-quiet: yellow #var(--ha-color-orange-50)
+  # ha-color-on-warning-normal: yellow #var(--ha-color-orange-40)
+  # ha-color-on-warning-loud: yellow #var(--white-color)
+
+  # /* on success */
+  # ha-color-on-success-quiet: yellow #var(--ha-color-green-50)
+  # ha-color-on-success-normal: yellow #var(--ha-color-green-40)
+  # ha-color-on-success-loud: yellow #var(--white-color)
+
+  # /* Surfaces */
+  # ha-color-surface-default: var(--ha-color-neutral-95) # set in surface section
+  # ha-color-on-surface-default: var(--ha-color-neutral-05) # set in surface section
+
+  # /* forms */
+  # ha-color-form-background: var(--ha-color-neutral-95) # set in Text Fields and Dropdowns section
+  # ha-color-form-background-hover: var(--ha-color-neutral-90) # set in Text Fields and Dropdowns section
+  # ha-color-form-background-disabled: yellow #var(--ha-color-neutral-80)
+  # ha-color-surface-default: var(--ha-color-white) # needs to be removed?
+  # ha-color-surface-low: yellow #var(--ha-color-neutral-95)
+  # ha-color-surface-lower: yellow #var(--ha-color-neutral-90)
+  # ha-color-surface-default-inverted: yellow #var(--ha-color-neutral-10)
+  # ha-color-surface-low-inverted: yellow #var(--ha-color-neutral-05)
+  # ha-color-surface-lower-inverted: yellow #var(--ha-color-black)
+
+  # /* Scrollable fade */
+  # ha-color-shadow-scrollable-fade: yellow #rgba(0, 0, 0, 0.08)
+
+  ### https://github.com/home-assistant/frontend/blob/dev/src/resources/theme/core.globals.ts
+  ### last synced with: #2edb032 on Apr 13, 2026
+  # ha-border-width-sm: 1px
+  # ha-border-width-md: 2px
+  # ha-border-width-lg: 3px
+
+  ha-border-radius-sm: var(--md-sys-shape-corner-small) # 4px -> 8
+  ha-border-radius-md: var(--md-sys-shape-corner-medium) # 8px -> 12
+  ha-border-radius-lg: var(--md-sys-shape-corner-large) # 12px -> 16
+  ha-border-radius-xl: var(--md-sys-shape-corner-extra-large) # 16px -> 28
+  # ha-border-radius-2xl: 20px
+  # ha-border-radius-3xl: 24px
+  # ha-border-radius-4xl: 28px
+  # ha-border-radius-5xl: 32px
+  # ha-border-radius-6xl: 36px
+  ha-border-radius-pill: var(--md-sys-shape-corner-full) #9999px
+  # ha-border-radius-circle: 50%
+  # ha-border-radius-square: 0
+
+  # /* Spacing */
+  # ha-space-1: 4px
+  # ha-space-2: 8px
+  # ha-space-3: 12px
+  # ha-space-4: 16px
+  # ha-space-5: 20px
+  # ha-space-6: 24px
+  # ha-space-7: 28px
+  # ha-space-8: 32px
+  # ha-space-9: 36px
+  # ha-space-10: 40px
+  # ha-space-11: 44px
+  # ha-space-12: 48px
+  # ha-space-13: 52px
+  # ha-space-14: 56px
+  # ha-space-15: 60px
+  # ha-space-16: 64px
+  # ha-space-17: 68px
+  # ha-space-18: 72px
+  # ha-space-19: 76px
+  # ha-space-20: 80px
+
+  # ha-animation-duration-none: 1ms
+  ha-animation-duration-instant: var(--md-sys-motion-duration-short1) # 75ms -> 50
+  ha-animation-duration-fast: var(--md-sys-motion-duration-short4) # 150ms -> 200
+  ha-animation-duration-normal: var(--md-sys-motion-duration-medium1) #250ms
+  ha-animation-duration-slow: var(--md-sys-motion-duration-long1) # 350ms -> 450
+
+.flipped-config-vars: &flipped-config
+  version: 0.9.0 # public release
+  # Elevation - box-shadow
+  md-sys-elevation-level0: none
+  md-sys-elevation-level1:
+    rgba(from var(--md-sys-color-shadow) r g b / 0.2) 0px 2px 1px -1px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.14) 0px 1px 1px 0px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.12) 0px 1px 3px 0px
+  md-sys-elevation-level2:
+    rgba(from var(--md-sys-color-shadow) r g b / 0.2) 0px 3px 3px -2px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.14) 0px 3px 4px 0px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.12) 0px 1px 8px 0px
+  md-sys-elevation-level3:
+    rgba(from var(--md-sys-color-shadow) r g b / 0.2) 0px 3px 5px -1px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.14) 0px 6px 10px 0px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.12) 0px 1px 18px 0px
+  md-sys-elevation-level4:
+    rgba(from var(--md-sys-color-shadow) r g b / 0.2) 0px 5px 5px -3px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.14) 0px 8px 10px 1px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.12) 0px 3px 14px 2px
+  md-sys-elevation-level5:
+    rgba(from var(--md-sys-color-shadow) r g b / 0.2) 0px 7px 8px -4px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.14) 0px 12px 17px 2px,
+    rgba(from var(--md-sys-color-shadow) r g b / 0.12) 0px 5px 22px 4px
+
+  # Motion physics system - transition duration and timing-function
+  md-sys-motion-expressive-spatial-fast: 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90)
+  md-sys-motion-expressive-spatial-default: 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00)
+  md-sys-motion-expressive-spatial-slow: 650ms cubic-bezier(0.39, 1.29, 0.35, 0.98)
+
+  md-sys-motion-expressive-effects-fast: 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00)
+  md-sys-motion-expressive-effects-default: 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00)
+  md-sys-motion-expressive-effects-slow: 300ms cubic-bezier(0.34, 0.88, 0.34, 1.00)
+
+  md-sys-motion-standard-spatial-fast: 350ms cubic-bezier(0.27, 1.06, 0.18, 1.00)
+  md-sys-motion-standard-spatial-default: 500ms cubic-bezier(0.27, 1.06, 0.18, 1.00)
+  md-sys-motion-standard-spatial-slow: 750ms cubic-bezier(0.27, 1.06, 0.18, 1.00)
+
+  md-sys-motion-standard-effects-fast: 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00)
+  md-sys-motion-standard-effects-default: 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00)
+  md-sys-motion-standard-effects-slow: 300ms cubic-bezier(0.34, 0.88, 0.34, 1.00)
+
+  # Easing - transition-timing-function (deprecated)
+  md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15)
+  md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1)
+
+  md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1)
+  md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1)
+  md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1)
+
+  md-sys-motion-easing-legacy: cubic-bezier(0.4, 0, 0.2, 1)
+  md-sys-motion-easing-legacy-accelerate: cubic-bezier(0.4, 0, 1, 1)
+  md-sys-motion-easing-legacy-decelerate: cubic-bezier(0, 0, 0.2, 1)
+
+  md-sys-motion-easing-linear: cubic-bezier(0, 0, 1, 1)
+
+  # Duration - transition-duration (deprecated)
+  md-sys-motion-duration-short1: 50ms
+  md-sys-motion-duration-short2: 100ms
+  md-sys-motion-duration-short3: 150ms
+  md-sys-motion-duration-short4: 200ms
+
+  md-sys-motion-duration-medium1: 250ms
+  md-sys-motion-duration-medium2: 300ms
+  md-sys-motion-duration-medium3: 350ms
+  md-sys-motion-duration-medium4: 400ms
+
+  md-sys-motion-duration-long1: 450ms
+  md-sys-motion-duration-long2: 500ms
+  md-sys-motion-duration-long3: 550ms
+  md-sys-motion-duration-long4: 600ms
+
+  md-sys-motion-duration-extra-long1: 700ms
+  md-sys-motion-duration-extra-long2: 800ms
+  md-sys-motion-duration-extra-long3: 900ms
+  md-sys-motion-duration-extra-long4: 1000ms
+
+  # Shapes - border-radius
+  md-sys-shape-corner-full: 9999px
+
+  md-sys-shape-corner-extra-large-top: 28px 28px 0 0
+  md-sys-shape-corner-extra-large: 28px
+
+  md-sys-shape-corner-large-top: 16px 16px 0 0
+  md-sys-shape-corner-large-end: 0 16px 16px 0
+  md-sys-shape-corner-large-start: 16px 0 0 16px
+  md-sys-shape-corner-large: 16px
+  md-sys-shape-corner-large-bottom: 0 0 16px 16px
+
+  md-sys-shape-corner-medium: 12px
+  md-sys-shape-corner-small: 8px
+
+  md-sys-shape-corner-extra-small-top: 4px 4px 0 0
+  md-sys-shape-corner-extra-small: 4px
+
+  md-sys-shape-corner-none: 0
+
+  # Typography - font-weight, font-size, letter-spacing, line-height
+  md-ref-typeface-weight-regular: 400
+  md-ref-typeface-weight-medium: 500
+  md-ref-typeface-weight-bold: 700
+
+  md-sys-typescale-display-large-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-display-large-size: 57px
+  md-sys-typescale-display-large-tracking: -0.25px
+  md-sys-typescale-display-large-line-height: 64px
+  md-sys-typescale-emphasized-display-large-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-display-large-size: 57px
+  md-sys-typescale-emphasized-display-large-tracking: -0.25px
+  md-sys-typescale-emphasized-display-large-line-height: 64px
+
+  md-sys-typescale-display-medium-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-display-medium-size: 45px
+  md-sys-typescale-display-medium-line-height: 52px
+  md-sys-typescale-display-medium-tracking: 0
+  md-sys-typescale-emphasized-display-medium-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-display-medium-size: 45px
+  md-sys-typescale-emphasized-display-medium-line-height: 52px
+  md-sys-typescale-emphasized-display-medium-tracking: 0
+
+  md-sys-typescale-display-small-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-display-small-size: 36px
+  md-sys-typescale-display-small-line-height: 44px
+  md-sys-typescale-display-small-tracking: 0
+  md-sys-typescale-emphasized-display-small-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-display-small-size: 36px
+  md-sys-typescale-emphasized-display-small-line-height: 44px
+  md-sys-typescale-emphasized-display-small-tracking: 0
+
+  md-sys-typescale-headline-large-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-headline-large-size: 32px
+  md-sys-typescale-headline-large-line-height: 40px
+  md-sys-typescale-headline-large-tracking: 0
+  md-sys-typescale-emphasized-headline-large-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-headline-large-size: 32px
+  md-sys-typescale-emphasized-headline-large-line-height: 40px
+  md-sys-typescale-emphasized-headline-large-tracking: 0
+
+  md-sys-typescale-headline-medium-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-headline-medium-size: 28px
+  md-sys-typescale-headline-medium-line-height: 36px
+  md-sys-typescale-headline-medium-tracking: 0
+  md-sys-typescale-emphasized-headline-medium-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-headline-medium-size: 28px
+  md-sys-typescale-emphasized-headline-medium-line-height: 36px
+  md-sys-typescale-emphasized-headline-medium-tracking: 0
+
+  md-sys-typescale-headline-small-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-headline-small-size: 24px
+  md-sys-typescale-headline-small-line-height: 32px
+  md-sys-typescale-headline-small-tracking: 0
+  md-sys-typescale-emphasized-headline-small-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-headline-small-size: 24px
+  md-sys-typescale-emphasized-headline-small-line-height: 32px
+  md-sys-typescale-emphasized-headline-small-tracking: 0
+
+  md-sys-typescale-title-large-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-title-large-size: 22px
+  md-sys-typescale-title-large-line-height: 28px
+  md-sys-typescale-title-large-tracking: 0
+  md-sys-typescale-emphasized-title-large-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-title-large-size: 22px
+  md-sys-typescale-emphasized-title-large-line-height: 28px
+  md-sys-typescale-emphasized-title-large-tracking: 0
+
+  md-sys-typescale-title-medium-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-title-medium-size: 16px
+  md-sys-typescale-title-medium-line-height: 24px
+  md-sys-typescale-title-medium-tracking: 0.15px
+  md-sys-typescale-emphasized-title-medium-weight: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-emphasized-title-medium-size: 16px
+  md-sys-typescale-emphasized-title-medium-line-height: 24px
+  md-sys-typescale-emphasized-title-medium-tracking: 0.15px
+
+  md-sys-typescale-title-small-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-title-small-size: 14px
+  md-sys-typescale-title-small-line-height: 20px
+  md-sys-typescale-title-small-tracking: 0.1px
+  md-sys-typescale-emphasized-title-small-weight: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-emphasized-title-small-size: 14px
+  md-sys-typescale-emphasized-title-small-line-height: 20px
+  md-sys-typescale-emphasized-title-small-tracking: 0.1px
+
+  md-sys-typescale-body-large-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-body-large-size: 16px
+  md-sys-typescale-body-large-line-height: 24px
+  md-sys-typescale-body-large-tracking: 0.5px
+  md-sys-typescale-emphasized-body-large-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-body-large-size: 16px
+  md-sys-typescale-emphasized-body-large-line-height: 24px
+  md-sys-typescale-emphasized-body-large-tracking: 0.5px
+
+  md-sys-typescale-body-medium-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-body-medium-size: 14px
+  md-sys-typescale-body-medium-line-height: 20px
+  md-sys-typescale-body-medium-tracking: 0.25px
+  md-sys-typescale-emphasized-body-medium-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-body-medium-size: 14px
+  md-sys-typescale-emphasized-body-medium-line-height: 20px
+  md-sys-typescale-emphasized-body-medium-tracking: 0.25px
+
+  md-sys-typescale-body-small-weight: var(--md-ref-typeface-weight-regular)
+  md-sys-typescale-body-small-size: 12px
+  md-sys-typescale-body-small-line-height: 16px
+  md-sys-typescale-body-small-tracking: 0.4px
+  md-sys-typescale-emphasized-body-small-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-emphasized-body-small-size: 12px
+  md-sys-typescale-emphasized-body-small-line-height: 16px
+  md-sys-typescale-emphasized-body-small-tracking: 0.4px
+
+  md-sys-typescale-label-large-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-label-large-weight-prominent: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-label-large-size: 14px
+  md-sys-typescale-label-large-line-height: 20px
+  md-sys-typescale-label-large-tracking: 0.1px
+  md-sys-typescale-emphasized-label-large-weight: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-emphasized-label-large-size: 14px
+  md-sys-typescale-emphasized-label-large-line-height: 20px
+  md-sys-typescale-emphasized-label-large-tracking: 0.1px
+
+  md-sys-typescale-label-medium-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-label-medium-weight-prominent: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-label-medium-size: 12px
+  md-sys-typescale-label-medium-line-height: 16px
+  md-sys-typescale-label-medium-tracking: 0.5px
+  md-sys-typescale-emphasized-label-medium-weight: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-emphasized-label-medium-size: 12px
+  md-sys-typescale-emphasized-label-medium-line-height: 16px
+  md-sys-typescale-emphasized-label-medium-tracking: 0.5px
+
+  md-sys-typescale-label-small-weight: var(--md-ref-typeface-weight-medium)
+  md-sys-typescale-label-small-size: 11px
+  md-sys-typescale-label-small-line-height: 16px
+  md-sys-typescale-label-small-tracking: 0.5px
+  md-sys-typescale-emphasized-label-small-weight: var(--md-ref-typeface-weight-bold)
+  md-sys-typescale-emphasized-label-small-size: 11px
+  md-sys-typescale-emphasized-label-small-line-height: 16px
+  md-sys-typescale-emphasized-label-small-tracking: 0.5px
+
+  modes:
+    dark:
+      # Material Design System Colors
+      md-sys-color-primary: "var(--md-sys-color-primary-dark, #AAC9ED)"
+      md-sys-color-on-primary: "var(--md-sys-color-on-primary-dark, #113054)"
+      md-sys-color-primary-container: "var(--md-sys-color-primary-container-dark, #19487F)"
+      md-sys-color-on-primary-container: "var(--md-sys-color-on-primary-container-dark, #D4E4F6)"
+      md-sys-color-primary-palette-key-color: "var(--md-sys-color-primary-palette-key-color-dark, #1D518F)"
+      md-sys-color-inverse-primary: "var(--md-sys-color-inverse-primary-dark, #2260A9)"
+      md-sys-color-primary-fixed: "var(--md-sys-color-primary-fixed-dark, #D4E4F6)"
+      md-sys-color-primary-fixed-dim: "var(--md-sys-color-primary-fixed-dim-dark, #AAC9ED)"
+      md-sys-color-on-primary-fixed: "var(--md-sys-color-on-primary-fixed-dark, #08182A)"
+      md-sys-color-on-primary-fixed-variant: "var(--md-sys-color-on-primary-fixed-variant-dark, #19487F)"
+
+      md-sys-color-secondary: "var(--md-sys-color-secondary-dark, #E3B5FF)"
+      md-sys-color-on-secondary: "var(--md-sys-color-on-secondary-dark, #4B1A81)"
+      md-sys-color-secondary-container: "var(--md-sys-color-secondary-container-dark, #633399)"
+      md-sys-color-on-secondary-container: "var(--md-sys-color-on-secondary-container-dark, #F3DAFF)"
+      md-sys-color-secondary-palette-key-color: "var(--md-sys-color-secondary-palette-key-color-dark, #9266CC)"
+      md-sys-color-secondary-fixed: "var(--md-sys-color-secondary-fixed-dark, #F3DAFF)"
+      md-sys-color-secondary-fixed-dim: "var(--md-sys-color-secondary-fixed-dim-dark, #E3B5FF)"
+      md-sys-color-on-secondary-fixed: "var(--md-sys-color-on-secondary-fixed-dark, #330066)"
+      md-sys-color-on-secondary-fixed-variant: "var(--md-sys-color-on-secondary-fixed-variant-dark, #633399)"
+
+      md-sys-color-tertiary: "var(--md-sys-color-tertiary-dark, #CFEEA9)"
+      md-sys-color-on-tertiary: "var(--md-sys-color-on-tertiary-dark, #365510)"
+      md-sys-color-tertiary-container: "var(--md-sys-color-tertiary-container-dark, #517F19)"
+      md-sys-color-on-tertiary-container: "var(--md-sys-color-on-tertiary-container-dark, #E7F6D4)"
+      md-sys-color-tertiary-palette-key-color: "var(--md-sys-color-tertiary-palette-key-color-dark, #CCEDA4)"
+      md-sys-color-tertiary-fixed: "var(--md-sys-color-tertiary-fixed-dark, #E7F6D4)"
+      md-sys-color-tertiary-fixed-dim: "var(--md-sys-color-tertiary-fixed-dim-dark, #CFEEA9)"
+      md-sys-color-on-tertiary-fixed: "var(--md-sys-color-on-tertiary-fixed-dark, #1B2A08)"
+      md-sys-color-on-tertiary-fixed-variant: "var(--md-sys-color-on-tertiary-fixed-variant-dark, #517F19)"
+
+      md-sys-color-neutral-palette-key-color: "var(--md-sys-color-neutral-palette-key-color-dark, #5D5E67)"
+      md-sys-color-neutral-variant-palette-key-color: "var(--md-sys-color-neutral-variant-palette-key-color-dark, #5C5E69)"
+
+      md-sys-color-error: "var(--md-sys-color-error-dark, #EC9993)"
+      md-sys-color-on-error: "var(--md-sys-color-on-error-dark, #560002)"
+      md-sys-color-error-container: "var(--md-sys-color-error-container-dark, #810004)"
+      md-sys-color-on-error-container: "var(--md-sys-color-on-error-container-dark, #F9E5E4)"
+
+      md-sys-color-surface: "var(--md-sys-color-surface-dark, #18181A)"
+      md-sys-color-on-surface: "var(--md-sys-color-on-surface-dark, #E4E4E6)"
+      md-sys-color-surface-variant: "var(--md-sys-color-surface-variant-dark, #484950)"
+      md-sys-color-on-surface-variant: "var(--md-sys-color-on-surface-variant-dark, #C9C9CE)"
+      md-sys-color-surface-dim: "var(--md-sys-color-surface-dim-dark, #18181A)"
+      md-sys-color-surface-bright: "var(--md-sys-color-surface-bright-dark, #3F3F42)"
+      md-sys-color-surface-container-lowest: "var(--md-sys-color-surface-container-lowest-dark, #0C0C0D)"
+      md-sys-color-surface-container-low: "var(--md-sys-color-surface-container-low-dark, #18181A)"
+      md-sys-color-surface-container: "var(--md-sys-color-surface-container-dark, #242427)"
+      md-sys-color-surface-container-high: "var(--md-sys-color-surface-container-high-dark, #303035)"
+      md-sys-color-surface-container-highest: "var(--md-sys-color-surface-container-highest-dark, #3C3C3F)"
+      md-sys-color-inverse-surface: "var(--md-sys-color-inverse-surface-dark, #E4E4E6)"
+      md-sys-color-inverse-on-surface: "var(--md-sys-color-inverse-on-surface-dark, #303035)"
+      md-sys-color-surface-tint: "var(--md-sys-color-surface-tint-dark, #AAC9ED)"
+
+      md-sys-color-outline: "var(--md-sys-color-outline-dark, #93949E)"
+      md-sys-color-outline-variant: "var(--md-sys-color-outline-variant-dark, #484950)"
+
+      md-sys-color-shadow: "var(--md-sys-color-shadow-dark, #000000)"
+      md-sys-color-scrim: "var(--md-sys-color-scrim-dark, #000000)"
+
+      # Other mode specific colors
+      disabled-text-color: "var(--disabled-text-color-dark, #FFFFFF80)"
+      disabled-color: "var(--disabled-color-dark, #000000)"
+      state-inactive-color: "var(--state-inactive-color-dark, #484a4e)"
+      background-image: "url('/local/ha-flipped/ha_flipped_dark.png'), url('https://github.com/octoTurnip/ha-flipped-theme/blob/acabcc596c9dec272eb9f8e0869294bb24f3d29f/assets/backgrounds/ha_flipped_dark.png')"
+
+    light:
+      # Material Design System Colors
+      md-sys-color-primary: "var(--md-sys-color-primary-light, #2260A9)"
+      md-sys-color-on-primary: "var(--md-sys-color-on-primary-light, #FFFFFF)"
+      md-sys-color-primary-container: "var(--md-sys-color-primary-container-light, #D4E4F6)"
+      md-sys-color-on-primary-container: "var(--md-sys-color-on-primary-container-light, #08182A)"
+      md-sys-color-primary-palette-key-color: "var(--md-sys-color-primary-palette-key-color-light, #1D518F)"
+      md-sys-color-inverse-primary: "var(--md-sys-color-inverse-primary-light, #AAC9ED)"
+      md-sys-color-primary-fixed: "var(--md-sys-color-primary-fixed-light, #D4E4F6)"
+      md-sys-color-primary-fixed-dim: "var(--md-sys-color-primary-fixed-dim-light, #AAC9ED)"
+      md-sys-color-on-primary-fixed: "var(--md-sys-color-on-primary-fixed-light, #08182A)"
+      md-sys-color-on-primary-fixed-variant: "var(--md-sys-color-on-primary-fixed-variant-light, #19487F)"
+
+      md-sys-color-secondary: "var(--md-sys-color-secondary-light, #7C4DBB)"
+      md-sys-color-on-secondary: "var(--md-sys-color-on-secondary-light, #FFFFFF)"
+      md-sys-color-secondary-container: "var(--md-sys-color-secondary-container-light, #F3DAFF)"
+      md-sys-color-on-secondary-container: "var(--md-sys-color-on-secondary-container-light, #330066)"
+      md-sys-color-secondary-palette-key-color: "var(--md-sys-color-secondary-palette-key-color-light, #9266CC)"
+      md-sys-color-secondary-fixed: "var(--md-sys-color-secondary-fixed-light, #F3DAFF)"
+      md-sys-color-secondary-fixed-dim: "var(--md-sys-color-secondary-fixed-dim-light, #E3B5FF)"
+      md-sys-color-on-secondary-fixed: "var(--md-sys-color-on-secondary-fixed-light, #330066)"
+      md-sys-color-on-secondary-fixed-variant: "var(--md-sys-color-on-secondary-fixed-variant-light, #633399)"
+
+      md-sys-color-tertiary: "var(--md-sys-color-tertiary-light, #6CAA21)"
+      md-sys-color-on-tertiary: "var(--md-sys-color-on-tertiary-light, #FFFFFF)"
+      md-sys-color-tertiary-container: "var(--md-sys-color-tertiary-container-light, #E7F6D4)"
+      md-sys-color-on-tertiary-container: "var(--md-sys-color-on-tertiary-container-light, #1B2A08)"
+      md-sys-color-tertiary-palette-key-color: "var(--md-sys-color-tertiary-palette-key-color-light, #CCEDA4)"
+      md-sys-color-tertiary-fixed: "var(--md-sys-color-tertiary-fixed-light, #E7F6D4)"
+      md-sys-color-tertiary-fixed-dim: "var(--md-sys-color-tertiary-fixed-dim-light, #CFEEA9)"
+      md-sys-color-on-tertiary-fixed: "var(--md-sys-color-on-tertiary-fixed-light, #1B2A08)"
+      md-sys-color-on-tertiary-fixed-variant: "var(--md-sys-color-on-tertiary-fixed-variant-light, #517F19)"
+
+      md-sys-color-neutral-palette-key-color: "var(--md-sys-color-neutral-palette-key-color-light, #5D5E67)"
+      md-sys-color-neutral-variant-palette-key-color: "var(--md-sys-color-neutral-variant-palette-key-color-light, #5C5E69)"
+
+      md-sys-color-error: "var(--md-sys-color-error-light, #AC0006)"
+      md-sys-color-on-error: "var(--md-sys-color-on-error-light, #FFFFFF)"
+      md-sys-color-error-container: "var(--md-sys-color-error-container-light, #F9E5E4)"
+      md-sys-color-on-error-container: "var(--md-sys-color-on-error-container-light, #2B0001)"
+
+      md-sys-color-surface: "var(--md-sys-color-surface-light, #FAFCFC)"
+      md-sys-color-on-surface: "var(--md-sys-color-on-surface-light, #18181A)"
+      md-sys-color-surface-variant: "var(--md-sys-color-surface-variant-light, #E4E4E6)"
+      md-sys-color-on-surface-variant: "var(--md-sys-color-on-surface-variant-light, #484950)"
+      md-sys-color-surface-dim: "var(--md-sys-color-surface-dim-light, #DCDADC)"
+      md-sys-color-surface-bright: "var(--md-sys-color-surface-bright-light, #FAFCFC)"
+      md-sys-color-surface-container-lowest: "var(--md-sys-color-surface-container-lowest-light, #FFFFFF)"
+      md-sys-color-surface-container-low: "var(--md-sys-color-surface-container-low-light, #F5F5F7)"
+      md-sys-color-surface-container: "var(--md-sys-color-surface-container-light, #EFEFF0)"
+      md-sys-color-surface-container-high: "var(--md-sys-color-surface-container-high-light, #E9EAEC)"
+      md-sys-color-surface-container-highest: "var(--md-sys-color-surface-container-highest-light, #E4E4E6)"
+      md-sys-color-inverse-surface: "var(--md-sys-color-inverse-surface-light, #303035)"
+      md-sys-color-inverse-on-surface: "var(--md-sys-color-inverse-on-surface-light, #F1F1F2)"
+      md-sys-color-surface-tint: "var(--md-sys-color-surface-tint-light, #2260A9)"
+
+      md-sys-color-outline: "var(--md-sys-color-outline-light, #787A86)"
+      md-sys-color-outline-variant: "var(--md-sys-color-outline-variant-light, #C9C9CE)"
+
+      md-sys-color-shadow: "var(--md-sys-color-shadow-light, #000000)"
+      md-sys-color-scrim: "var(--md-sys-color-scrim-light, #000000)"
+
+      # Other mode specific colors
+      disabled-text-color: "var(--disabled-text-color-light, #808080)"
+      disabled-color: "var(--disabled-color-light, #A5A5A5)"
+      state-inactive-color: "var(--state-inactive-color-light, #9E9E9E)"
+      background-image: "url('/local/ha-flipped/ha_flipped_light.png'), url('https://github.com/octoTurnip/ha-flipped-theme/blob/acabcc596c9dec272eb9f8e0869294bb24f3d29f/assets/backgrounds/ha_flipped_light.png')"
+
+  # Main colors
+  primary-color: var(--md-sys-color-primary)
+  accent-color: var(--md-sys-color-secondary)
+  state-icon-color: var(--md-sys-color-on-surface-variant)
+  primary-text-color: var(--md-sys-color-on-surface)
+  secondary-text-color: var(--md-sys-color-on-surface-variant) # For secondary titles in more info boxes etc.
+  label-badge-text-color: var(--md-sys-color-on-surface-variant)
+  secondary-background-color: var(--md-sys-color-secondary-container) # Tooltips background and such
+  # light-primary-color: hsl(from var(--md-sys-color-primary) h s calc(l + 20))
+  # dark-primary-color: hsl(from var(--md-sys-color-primary) h s calc(l - 20))
+  # darker-primary-color: hsl(from var(--md-sys-color-primary) h s calc(l - 40))
+  divider-color: var(--md-sys-color-outline-variant)
+  scrollbar-thumb-color: var(--md-sys-color-outline)
+  state-active-color: var(--accent-color)
+  primary-background-color: var(--md-sys-color-surface-container) # Settings background
+
+  # Automation trace colors
+  stroke-color: var(--md-sys-color-on-surface-variant)
+  active-color: var(--md-sys-color-tertiary)
+  track-color: var(--md-sys-color-inverse-primary)
+  hover-color: var(--md-sys-color-primary)
+
+  # Error
+  error-color: var(--md-sys-color-error)
+  on-error-color: var(--md-sys-color-on-error)
+  warning-color: var(--md-sys-color-warning, --ha-color-orange-60)
+  success-color: var(--md-sys-color-success, --ha-color-green-60)
+  info-color: var(--md-sys-color-info, ha-color-primary-60)
+
+  # Semantic colors
+  red-color: "var(--md-sys-color-red, #BA1A1A)"
+  pink-color: "var(--md-sys-color-pink, #E45D95)"
+  purple-color: "var(--md-sys-color-purple, #9266CC)"
+  deep-purple-color: "var(--md-sys-color-deep-purple, #633399)"
+  indigo-color: "var(--md-sys-color-indigo, #3F51B5)"
+  blue-color: "var(--md-sys-color-blue, #1D518F)"
+  light-blue-color: "var(--md-sys-color-light-blue, #AAC9ED)"
+  cyan-color: "var(--md-sys-color-cyan, #00BCD4)"
+  teal-color: "var(--md-sys-color-teal, #009688)"
+  green-color: "var(--md-sys-color-green, #CCEDA4)"
+  light-green-color: "var(--md-sys-color-light-green, #9FDD54)"
+  lime-color: "var(--md-sys-color-lime, #D2E76A)"
+  yellow-color: "var(--md-sys-color-yellow, #FFEB3B)"
+  amber-color: "var(--md-sys-color-amber, #FFC107)"
+  orange-color: "var(--md-sys-color-orange, #FF9800)"
+  deep-orange-color: "var(--md-sys-color-deep-orange, #F76535)"
+  brown-color: "var(--md-sys-color-brown, #795548)"
+  light-grey-color: "var(--md-sys-color-light-grey, #AEAFB6)"
+  grey-color: "var(--md-sys-color-grey, #787A86)"
+  dark-grey-color: "var(--md-sys-color-dark-grey, #484950)"
+  blue-grey-color: "var(--md-sys-color-blue-grey, #5C5E69)"
+  white-color: "var(--md-sys-color-blue-grey, #ffffff)" # ha-color-on-primary/neutral/danger/warning/success-loud
+
+  # Semantic palette colors
+  # https://github.com/home-assistant/frontend/blob/dev/src/resources/theme/color/core.globals.ts
+  ## ha-color-(...) is replaced with -(...) in comments
+  # https://mohanvadivel.com/projects/hct-tonal-palette-generator/
+  ha-color-primary-05: "var(--md-sys-color-primary-05, #001129)"
+  ha-color-primary-10: "var(--md-sys-color-primary-10, #001B3B)"
+  ha-color-primary-20: "var(--md-sys-color-primary-20, #003060)"
+  ha-color-primary-30: "var(--md-sys-color-primary-30, #0C4784)" # -fill-primary-loud-hover
+  ha-color-primary-40: "var(--md-sys-color-primary-40, #2F5F9E)" # -text-link, -border-primary-loud, -fill-primary-loud-resting/active, -on-primary-normal
+  ha-color-primary-50: "var(--md-sys-color-primary-50, #4B78B9)" # -on-primary-quiet
+  ha-color-primary-60: "var(--md-sys-color-primary-60, #6692D4)"
+  ha-color-primary-70: "var(--md-sys-color-primary-70, #81ADF1)" # -border-primary-normal
+  ha-color-primary-80: "var(--md-sys-color-primary-80, #A7C8FF)" # -fill-primary-normal-hover
+  ha-color-primary-90: "var(--md-sys-color-primary-90, #D5E3FF)" # -border-primary-quiet, -fill-primary-quiet/normal-hover/resting/active
+  ha-color-primary-95: "var(--md-sys-color-primary-95, #EBF1FF)" # -fill-primary-quiet-resting/active
+
+  ha-color-secondary-05: "var(--md-sys-color-secondary-05, #1B003B)"
+  ha-color-secondary-10: "var(--md-sys-color-secondary-10, #290054)"
+  ha-color-secondary-20: "var(--md-sys-color-secondary-20, #43117A)" # mdc-theme-on-secondary
+  ha-color-secondary-30: "var(--md-sys-color-secondary-30, #5A2E92)"
+  ha-color-secondary-40: "var(--md-sys-color-secondary-40, #7348AC)"
+  ha-color-secondary-50: "var(--md-sys-color-secondary-50, #8D61C7)"
+  ha-color-secondary-60: "var(--md-sys-color-secondary-60, #A87BE3)"
+  ha-color-secondary-70: "var(--md-sys-color-secondary-70, #C396FF)"
+  ha-color-secondary-80: "var(--md-sys-color-secondary-80, #D8B9FF)"
+  ha-color-secondary-90: "var(--md-sys-color-secondary-90, #EEDCFF)"
+  ha-color-secondary-95: "var(--md-sys-color-secondary-95, #F8EDFF)"
+
+  ha-color-tertiary-05: "var(--md-sys-color-tertiary-05, #081400)"
+  ha-color-tertiary-10: "var(--md-sys-color-tertiary-10, #0F2000)"
+  ha-color-tertiary-20: "var(--md-sys-color-tertiary-20, #1F3702)"
+  ha-color-tertiary-30: "var(--md-sys-color-tertiary-30, #344E16)"
+  ha-color-tertiary-40: "var(--md-sys-color-tertiary-40, #4B662C)"
+  ha-color-tertiary-50: "var(--md-sys-color-tertiary-50, #638042)"
+  ha-color-tertiary-60: "var(--md-sys-color-tertiary-60, #7C9A5A)"
+  ha-color-tertiary-70: "var(--md-sys-color-tertiary-70, #96B572)"
+  ha-color-tertiary-80: "var(--md-sys-color-tertiary-80, #B1D18B)"
+  ha-color-tertiary-90: "var(--md-sys-color-tertiary-90, #CCEDA4)"
+  ha-color-tertiary-95: "var(--md-sys-color-tertiary-95, #DAFCB1)"
+
+  ha-color-neutral-05: "var(--md-sys-color-neutral-05, #0F1118)" # -text-primary, -on-surface-default
+  ha-color-neutral-10: "var(--md-sys-color-neutral-10, #1A1B23)"
+  ha-color-neutral-20: "var(--md-sys-color-neutral-20, #2F3038)"
+  ha-color-neutral-30: "var(--md-sys-color-neutral-30, #45464F)" # -fill-neutral-loud-resting
+  ha-color-neutral-40: "var(--md-sys-color-neutral-40, #5D5E67)" # -text-secondary, -border-neutral-loud, -fill-neutral-loud-resting/active, -on-neutral-normal
+  ha-color-neutral-50: "var(--md-sys-color-neutral-50, #767680)" # -on-neutral-quiet
+  ha-color-neutral-60: "var(--md-sys-color-neutral-60, #8F909A)" # -text-disabled, -border-neutral-normal
+  ha-color-neutral-70: "var(--md-sys-color-neutral-70, #AAAAB4)" # -on-disabled-normal
+  ha-color-neutral-80: "var(--md-sys-color-neutral-80, #C6C6D0)" # -fill-disabled-loud-resting, -on-disabled-quiet
+  ha-color-neutral-90: "var(--md-sys-color-neutral-90, #E2E1EC)" # -border-neutral-quiet, -fill-neutral-quiet-hover, -fill-disabled-quiet/normal-resting
+  ha-color-neutral-95: "var(--md-sys-color-neutral-95, #F0F0FB)" # -fill-neutral-quiet/normal-resting/active, -on-disabled-loud, -surface-default
+
+  ha-color-orange-05: "var(--md-sys-color-orange-05, #200B00)"
+  ha-color-orange-10: "var(--md-sys-color-orange-10, #2F1400)"
+  ha-color-orange-20: "var(--md-sys-color-orange-20, #4E2500)"
+  ha-color-orange-30: "var(--md-sys-color-orange-30, #703800)"
+  ha-color-orange-40: "var(--md-sys-color-orange-40, #934B00)" # -border-warning-loud, -on-warning-normal
+  ha-color-orange-50: "var(--md-sys-color-orange-50, #B76000)" # -fill-warning-loud-hover, -on-warning-quiet
+  ha-color-orange-60: "var(--md-sys-color-orange-60, #DA7716)" # -focus
+  ha-color-orange-70: "var(--md-sys-color-orange-70, #FB9032)" # -border-warning-normal, -fill-warning-loud-resting/active
+  ha-color-orange-80: "var(--md-sys-color-orange-80, #FFB781)" # -fill-warning-normal-hover
+  ha-color-orange-90: "var(--md-sys-color-orange-90, #FFDCC4)" # -border-warning-quiet, -fill-warning-quiet-hover, -fill-warning-normal-resting/active
+  ha-color-orange-95: "var(--md-sys-color-orange-95, #FFEDE3)" # -fill-warning-quiet-resting/active
+
+  ha-color-red-05: "var(--md-sys-color-red-05, #2D0000)"
+  ha-color-red-10: "var(--md-sys-color-red-10, #410001)"
+  ha-color-red-20: "var(--md-sys-color-red-20, #690002)"
+  ha-color-red-30: "var(--md-sys-color-red-30, #930004)"
+  ha-color-red-40: "var(--md-sys-color-red-40, #BC1411)" # -border-danger-loud, -fill-danger-loud-hover, -on-danger-normal
+  ha-color-red-50: "var(--md-sys-color-red-50, #E03328)" # -fill-danger-loud-resting/active, -on-danger-quiet
+  ha-color-red-60: "var(--md-sys-color-red-60, #FF5544)"
+  ha-color-red-70: "var(--md-sys-color-red-70, #FF8A7A)" # -border-danger-normal
+  ha-color-red-80: "var(--md-sys-color-red-80, #FFB4A9)" # -fill-danger-normal-hover
+  ha-color-red-90: "var(--md-sys-color-red-90, #FFDAD5)" # -border-danger-quiet, -fill-danger-quiet-hover, -fill-danger-normal-resting/active
+  ha-color-red-95: "var(--md-sys-color-red-95, #FFEDEA)" # -fill-danger-quiet-resting/active
+
+  ha-color-green-05: "var(--md-sys-color-green-05, #001503)"
+  ha-color-green-10: "var(--md-sys-color-green-10, #002106)"
+  ha-color-green-20: "var(--md-sys-color-green-20, #00390F)"
+  ha-color-green-30: "var(--md-sys-color-green-30, #005319)"
+  ha-color-green-40: "var(--md-sys-color-green-40, #006E24)" # -border-success-loud, -fill-success-loud-hover, -on-success-normal
+  ha-color-green-50: "var(--md-sys-color-green-50, #008A2F)" # -fill-success-loud-resting/active, -on-success-quiet
+  ha-color-green-60: "var(--md-sys-color-green-60, #28A643)"
+  ha-color-green-70: "var(--md-sys-color-green-70, #4AC25B)" # -border-success-normal
+  ha-color-green-80: "var(--md-sys-color-green-80, #67DF74)" # -fill-success-normal-hover
+  ha-color-green-90: "var(--md-sys-color-green-90, #84FC8D)" # -border-success-quiet, -fill-success-quiet-hover, -fill-success-normal-resting/active
+  ha-color-green-95: "var(--md-sys-color-green-95, #C7FFC3)" # -fill-success-quiet-resting/active
+
+  # Energy consumption colors
+  energy-grid-consumption-color: var(--md-sys-color-energy-grid-consumption, --ha-color-primary-60)
+  energy-grid-return-color: var(--md-sys-color-energy-grid-return, --ha-color-secondary-60)
+  energy-solar-color: var(--md-sys-color-energy-solar, --orange-color)
+  energy-non-fossil-color: var(--md-sys-color-energy-non-fossil, --ha-color-green-40)
+  energy-battery-out-color: var(--md-sys-color-energy-battery-out, --ha-color-primary-70)
+  energy-battery-in-color: var(--md-sys-color-energy-battery-in, --pink-color)
+  energy-gas-color: var(--md-sys-color-energy-gas, --ha-color-red-30)
+  energy-water-color: var(--md-sys-color-energy-water, --cyan-color)
+
+  # Cards and footer
+  # primary-background-color: var(--md-sys-color-surface-container) # Moved to "Main Colors" section
+  card-background-color: var(--md-sys-color-surface-container-low) # high
+  ha-card-background: rgba(from var(--md-sys-color-surface-container-highest) r g b / 0.5)
+  ha-card-border-radius: var(--md-sys-shape-corner-extra-large)
+  ha-card-box-shadow: none
+  flipped-box-shadow:
+    3px 3px 0.5px -3.5px rgba(from var(--md-sys-color-outline-variant) r g b / 0.3) inset,
+    -2px -2px 0.5px -2px rgba(from var(--md-sys-color-outline-variant) r g b / 0.3) inset,
+    0 0 8px 1px rgba(from var(--md-sys-color-outline-variant) r g b / 0.1) inset,
+    0 0 2px 0 rgba(0, 0, 0, 0.10)
+  ha-card-border-color: transparent
+  ha-card-border-width: 0px
+  ha-card-border-style: none
+  ha-card-border: none
+  ha-card-backdrop-filter: blur(8px)
+  ha-config-card-border-radius: var(--md-sys-shape-corner-large)
+  ha-card-features-border-radius: var(--md-sys-shape-corner-extra-large) # tile card features
+  feature-border-radius: var(--md-sys-shape-corner-small) # inside tile card features
+  # decreasing to 1rem allows for 7 icons on mobile
+  ha-tab-padding-start: 1rem
+  ha-tab-padding-end: 1rem
+  md-list-container-color: none # cards on settings page
+
+  # Background
+  lovelace-background: "center / cover no-repeat fixed var(--background-image, --md-sys-color-surface)"
+  view-background: var(--lovelace-background)
+  ha-section-border-radius: var(--md-sys-shape-corner-medium)
+
+  # Sidebar
+  sidebar-selected-text-color: var(--md-sys-color-secondary)
+  sidebar-selected-icon-color: var(--md-sys-color-on-secondary-container)
+  sidebar-selected-background: var(--md-sys-color-secondary-container)
+  sidebar-icon-color: var(--md-sys-color-on-surface-variant)
+  sidebar-text-color: var(--md-sys-color-on-surface-variant)
+  sidebar-menu-button-text-color: var(--md-sys-color-on-surface-variant)
+  sidebar-state-pressed-background: var(--md-sys-color-on-secondary-container)
+  sidebar-background-color: rgba(from var(--md-sys-color-surface-container) r g b / 0.5) # 0.7)
+  md-list-item-hover-state-layer-color: var(--md-sys-color-on-surface)
+  md-list-item-pressed-state-layer-color: var(--md-sys-color-on-secondary-container)
+  md-list-item-hover-state-layer-opacity: 0.08
+  md-list-item-pressed-state-layer-opacity: 0.1
+
+  # Header/Toolbar
+  app-header-background-color: rgba(from var(--md-sys-color-surface-container) r g b / 0.5) # 0.7)
+  app-header-backdrop-filter: blur(8px)
+  app-header-text-color: var(--md-sys-color-on-surface)
+  app-header-edit-text-color: var(--md-sys-color-on-error-container)
+  app-header-border-bottom: none
+  margin-title-ltr: 0
+  margin-title-rtl: 0
+
+  # Dialogs
+  ha-dialog-surface-background: rgba(from var(--md-sys-color-surface-container-high) r g b / 0.7)
+  ha-dialog-border-radius: var(--ha-card-border-radius)
+
+  ha-dialog-header-title-font-size: var(--md-sys-typescale-headline-small-size)
+  ha-dialog-header-title-font-weight: var(--md-sys-typescale-headline-small-weight)
+  ha-dialog-header-title-line-height: var(--md-sys-typescale-headline-small-line-height)
+  ha-dialog-header-title-letter-spacing: var(--md-sys-typescale-headline-small-tracking)
+  ha-dialog-header-title-color: var(--md-sys-color-on-surface)
+
+  wa-color-overlay-modal: rgba(from var(--md-sys-color-scrim) r g b / 0.32)
+  mdc-dialog-scrim-color: rgba(from var(--md-sys-color-scrim) r g b / 0.32)
+  ha-dialog-scrim-backdrop-filter: blur(8px)
+  dialog-content-overflow: hidden auto
+
+  md-dialog-container-color: var(--ha-dialog-surface-background)
+  md-dialog-container-shape: var(--ha-dialog-border-radius)
+
+  md-dialog-headline-size: var(--md-sys-typescale-headline-small-size)
+  md-dialog-headline-weight: var(--md-sys-typescale-headline-small-weight)
+  md-dialog-headline-line-height: var(--md-sys-typescale-headline-small-line-height)
+  md-dialog-headline-tracking: var(--md-sys-typescale-headline-small-tracking)
+
+  md-dialog-supporting-text-size: var(--md-sys-typescale-body-medium-size)
+  md-dialog-supporting-text-weight: var(--md-sys-typescale-body-medium-weight)
+  md-dialog-supporting-text-line-height: var(--md-sys-typescale-body-medium-line-height)
+  md-dialog-supporting-text-tracking: var(--md-sys-typescale-body-medium-tracking)
+
+  # Bottom sheets
+  ha-bottom-sheet-handle-color: var(--md-sys-color-on-surface-variant)
+
+  # Legacy mdc colors
+  mdc-theme-primary: var(--md-sys-color-primary)
+  mdc-theme-secondary: var(--md-sys-color-secondary)
+  mdc-theme-surface: var(--md-sys-color-surface-container)
+  mdc-theme-on-primary: var(--md-sys-color-on-primary)
+  mdc-theme-on-secondary: var(--md-sys-color-on-secondary)
+  mdc-theme-on-surface: var(--md-sys-color-on-surface)
+  mdc-theme-error: var(--md-sys-color-error)
+  md-divider-color: var(--md-sys-color-outline-variant)
+
+  # Switches
+  md-switch-checked-button-color: var(--md-sys-color-primary-container)
+  md-switch-unchecked-button-color: var(--md-sys-color-outline)
+  md-switch-checked-track-color: var(--md-sys-color-primary)
+  md-switch-unchecked-track-color: var(--md-sys-color-surface-container-highest)
+  md-switch-checked-icon-color: var(--md-sys-color-on-primary-container)
+  md-switch-unchecked-icon-color: var(--md-sys-color-surface-container-highest)
+  md-switch-checked-button-state-layer: var(--md-sys-color-primary-container)
+  md-switch-unchecked-button-state-layer: var(--md-sys-color-on-surface-variant)
+  md-switch-unchecked-track-state-layer: var(--md-sys-color-on-surface)
+
+  switch-checked-button-color: var(--md-switch-checked-button-color)
+  switch-unchecked-button-color: var(--md-switch-unchecked-button-color)
+  switch-checked-track-color: var(--md-switch-checked-track-color)
+  switch-unchecked-track-color: var(--md-switch-unchecked-track-color)
+  switch-checked-icon-color: var(--md-switch-checked-icon-color)
+  switch-unchecked-icon-color: var(--md-switch-unchecked-icon-color)
+  switch-checked-button-state-layer: var(--md-switch-checked-button-state-layer)
+  switch-unchecked-button-state-layer: var(--md-switch-unchecked-button-state-layer)
+  switch-unchecked-track-state-layer: var(--md-switch-unchecked-track-state-layer)
+
+  # Checkboxes
+  checkbox-checked-border-color: var(--md-sys-color-primary)
+  checkbox-checked-icon-color: var(--md-sys-color-on-primary)
+  checkbox-unchecked-border-color: var(--md-sys-color-on-surface-variant)
+  checkbox-unchecked-icon-color: var(--md-sys-color-on-surface)
+
+  mdc-checkbox-checked-color: var(--checkbox-checked-border-color)
+  mdc-checkbox-ink-color: var(--checkbox-checked-icon-color)
+  mdc-checkbox-unchecked-color: var(--checkbox-unchecked-border-color)
+
+  # Radio buttons
+  mdc-radio-unchecked-color: var(--md-sys-color-on-surface-variant)
+
+  # Tooltips
+  ha-tooltip-arrow-size: 0px
+  ha-tooltip-border-radius: var(--md-sys-shape-corner-extra-small)
+  ha-tooltip-font-family: var(--font-family)
+  ha-tooltip-font-size: var(--md-sys-typescale-body-small-size)
+  ha-tooltip-font-weight: var(--md-sys-typescale-body-small-weight)
+  ha-tooltip-line-height: var(--md-sys-typescale-body-small-line-height)
+  ha-tooltip-background-color: var(--secondary-background-color)
+
+  # Sliders
+  ha-slider-track-size: 5px
+  ha-slider-thumb-negative-color: var(--md-sys-color-on-surface-container-low)
+  ha-slider-indicator-color: var(--md-sys-color-primary)
+  ha-slider-thumb-color: white # var(--md-sys-color-primary)
+
+  # Buttons
+  button-height: 40px
+  ha-button-height: 40px
+  ha-button-border-radius: calc(var(--ha-button-height))
+  mdc-button-disabled-fill-color: rgba(from var(--md-sys-color-on-surface) r g b / 0.12)
+  mdc-button-disabled-ink-color: rgba(from var(--md-sys-color-on-surface) r g b / 0.38)
+  mdc-typography-button-font-size: var(--md-sys-typescale-label-large-size)
+  mdc-typography-button-line-height: var(--md-sys-typescale-label-large-line-height)
+  mdc-typography-button-letter-spacing: var(--md-sys-typescale-label-large-tracking)
+  mdc-typography-button-font-weight: var(--md-sys-typescale-label-large-weight)
+  mdc-typography-button-text-transform: capitalize
+  mdc-button-horizontal-padding: 12px
+  mdc-button-outline-color: var(--md-sys-color-outline)
+
+  mdc-fab-box-shadow: var(--md-sys-elevation-level3)
+  mdc-fab-extended-label-padding: 16px
+
+  mdc-shape-small: var(--md-sys-shape-corner-small)
+  mdc-shape-medium: var(--md-sys-shape-corner-medium)
+  mdc-shape-large: var(--md-sys-shape-corner-large)
+
+  # Assist chips
+  ha-assist-chip-container-shape: var(--md-sys-shape-corner-small)
+  ha-assist-chip-filled-container-color: var(--md-sys-color-secondary-container)
+  md-assist-chip-outline-color: var(--md-sys-color-outline-variant)
+  md-assist-chip-leading-icon-color: var(--md-sys-color-on-secondary-container)
+  md-assist-chip-label-text-color: var(--md-sys-color-on-secondary-container)
+  md-assist-chip-hover-state-layer-color: var(--md-sys-color-on-secondary-container)
+  md-assist-chip-pressed-state-layer-color: var(--md-sys-color-on-surface-variant)
+  hacs-default-icon-color: var(--md-sys-color-primary)
+  ha-assist-chip-active-container-color: rgba(from var(--md-sys-color-secondary-container) r g b / 0.15)
+
+  # Input chips
+  md-input-chip-outline-color: var(--md-sys-color-outline-variant)
+  md-input-chip-focus-outline-color: var(--md-sys-color-on-surface-variant)
+  md-input-chip-disabled-outline-color: var(--md-sys-color-on-surface)
+  md-input-chip-disabled-outline-opacity: 0.12
+  md-input-chip-selected-outline-width: 0px
+
+  md-input-chip-disabled-selected-container-color: var(--md-sys-color-on-surface)
+  md-input-chip-disabled-selected-container-opacity: 0.12
+
+  md-input-chip-label-text-size: var(--md-sys-typescale-label-large-size)
+  md-input-chip-label-text-weight: var(--md-sys-typescale-label-large-weight)
+  md-input-chip-label-text-line-height: var(--md-sys-typescale-label-large-line-height)
+  md-input-chip-label-text-tracking: var(--md-sys-typescale-label-large-tracking)
+
+  md-input-chip-label-text-color: var(--md-sys-color-on-surface-variant)
+  md-input-chip-disabled-label-text-color: var(--md-sys-color-on-surface)
+  md-input-chip-disabled-label-text-opacity: 0.38
+  md-input-chip-selected-label-text-color: var(--md-sys-color-on-secondary-container)
+
+  md-input-chip-icon-size: 18px
+  md-input-chip-leading-icon-color: var(--md-sys-color-on-surface-variant)
+  md-input-chip-hover-leading-icon-color: var(--md-sys-color-primary)
+  md-input-chip-focus-leading-icon-color: var(--md-sys-color-primary)
+  md-input-chip-pressed-leading-icon-color: var(--md-sys-color-primary)
+  md-input-chip-selected-leading-icon-color: var(--md-sys-color-primary)
+  md-input-chip-disabled-leading-icon-color: var(--md-sys-color-on-surface)
+  md-input-chip-disabled-leading-icon-opacity: 0.38
+  md-input-chip-trailing-icon-color: var(--md-sys-color-on-surface-variant)
+  md-input-chip-selected-trailing-icon-color: var(--md-sys-color-on-secondary-container)
+  md-input-chip-disabled-trailing-icon-color: var(--md-sys-color-on-surface)
+  md-input-chip-disabled-trailing-icon-opacity: 0.38
+
+  md-input-chip-disabled-avatar-opacity: 0.38
+
+  md-input-chip-hover-state-layer-color: var(--md-sys-color-on-surface-variant)
+  md-input-chip-hover-state-layer-opacity: 0.08
+  md-input-chip-selected-hover-state-layer-color: var(--md-sys-color-on-secondary-container)
+  md-input-chip-selected-hover-state-layer-opacity: 0.08
+  md-input-chip-pressed-state-layer-color: var(--md-sys-color-on-surface-variant)
+  md-input-chip-pressed-state-layer-opacity: 0.1
+  md-input-chip-selected-pressed-state-layer-color: var(--md-sys-color-on-secondary-container)
+  md-input-chip-selected-pressed-state-layer-opacity: 0.1
+
+  # Spacings
+  horizontal-stack-card-margin: 0px 4px
+  vertical-stack-card-margin: 4px 0px
+  ha-view-sections-narrow-column-gap: 18px
+
+  # Box shadows
+  ha-box-shadow-s: var(--md-sys-elevation-level1)
+  ha-box-shadow-m: var(--md-sys-elevation-level2)
+  ha-box-shadow-l: var(--md-sys-elevation-level3)
+  wa-shadow-s: var(--md-sys-elevation-level1)
+  wa-shadow-m: var(--md-sys-elevation-level2)
+  wa-shadow-l: var(--md-sys-elevation-level3)
+  ha-color-shadow-light: var(--md-sys-color-shadow)
+  ha-color-shadow-dark: var(--md-sys-color-shadow)
+
+  # Focus rings
+  wa-focus-ring: solid 3px var(--md-sys-color-secondary)
+
+  # Surfaces
+  ha-color-surface-default: var(--md-sys-color-surface)
+  ha-color-on-surface-default: var(--md-sys-color-on-surface)
+
+  # Borders
+  ha-color-border-neutral-quiet: none #var(--md-sys-color-outline-variant)
+  ha-color-border-neutral-normal: none #var(--md-sys-color-outline-variant)
+  ha-color-border-neutral-loud: none #var(--md-sys-color-outline-variant)
+
+  # Toolbar
+  header-height: 64px
+  # footer-height: 64px
+  mdc-top-app-bar-fixed-box-shadow: none
+  app-header-edit-background-color: rgba(from var(--md-sys-color-error-container) r g b / 0.7)
+  app-header-selection-bar-color: none
+  navbar-background: var(--md-sys-color-surface-container)
+
+  # Font
+  font-family: '"Google Sans Flex", Figtree, "Roboto Flex", Roboto, Noto, sans-serif'
+  primary-font-family: var(--font-family)
+  ha-card-header-font-family: var(--font-family)
+  mdc-typography-font-family: var(--font-family)
+  mdc-typography-button-font-family: var(--font-family)
+  mdc-typography-headline6-font-family: var(--font-family)
+  mdc-typography-body1-font-family: var(--font-family)
+  mdc-typography-subtitle1-font-family: var(--font-family)
+  md-ref-typeface-plain: var(--font-family)
+
+  ha-card-header-font-size: var(--md-sys-typescale-headline-small-size)
+  ha-heading-card-title-font-size: var(--md-sys-typescale-title-medium-size)
+  ha-heading-card-title-font-weight: var(--md-sys-typescale-title-medium-weight)
+  ha-heading-card-title-line-height: var(--md-sys-typescale-title-medium-line-height)
+  ha-heading-card-subtitle-font-size: var(--md-sys-typescale-title-small-size)
+  ha-heading-card-subtitle-font-weight: var(--md-sys-typescale-title-small-weight)
+  ha-heading-card-subtitle-line-height: var(--md-sys-typescale-title-small-line-height)
+
+  ha-font-family-body: var(--font-family)
+  ha-font-family-heading: var(--font-family)
+  ha-font-family-longform: var(--font-family)
+
+  # Text
+  text-primary-color: var(--primary-text-color)
+  text-light-primary-color: hsl(from var(--md-sys-color-surface) h s calc(l + 20))
+  text-accent-color: var(--md-sys-color-on-secondary)
+  link-text-color: var(--md-sys-color-primary)
+
+  # Legacy mdc colors
+  mdc-theme-background: var(--md-sys-color-surface)
+  mdc-theme-text-disabled-on-light: var(--disabled-text-color)
+  mdc-theme-text-primary-on-background: var(--md-sys-color-on-surface)
+  mdc-theme-text-secondary-on-background: var(--md-sys-color-on-surface-variant)
+  mdc-theme-text-hint-on-background: var(--md-sys-color-on-surface-variant)
+  mdc-theme-text-icon-on-background: var(--md-sys-color-on-surface-variant)
+
+  # Text Fields and Dropdowns
+  ha-color-form-background: rgba(from var(--md-sys-color-surface-container-highest) r g b / 0.5) # 0.7)
+  ha-color-form-background-hover: rgba(from var(--md-sys-color-on-surface) r g b / 0.08)
+
+  input-background-color: var(--md-sys-color-surface-container-highest)
+  input-fill-color: var(--ha-color-form-background) #rgba(from var(--md-sys-color-surface-container-highest) r g b / 0.7)
+  input-ink-color: rgba(from var(--primary-text-color) r g b / 0.87)
+  input-label-ink-color: rgba(from var(--md-sys-color-on-surface-variant) r g b / 0.6)
+  input-disabled-fill-color: transparent #rgba(from var(--md-sys-color-surface-container-highest) r g b / 0.5)
+  input-disabled-ink-color: rgba(from var(--disabled-text-color) r g b / 0.37)
+  input-disabled-label-ink-color: var(--disabled-text-color)
+  input-idle-line-color: rgba(from var(--md-sys-color-on-surface-variant) r g b / 0.42)
+  input-hover-line-color: rgba(from var(--md-sys-color-primary) r g b / 0.87)
+  input-dropdown-icon-color: rgba(from var(--md-sys-color-on-surface-variant) r g b / 0.54)
+
+  mdc-select-fill-color: var(--md-sys-color-surface-container-highest)
+  mdc-select-ink-color: var(--md-sys-color-on-surface)
+  mdc-select-label-ink-color: var(--md-sys-color-on-surface-variant)
+  mdc-select-idle-line-color: var(--md-sys-color-on-surface-variant)
+  mdc-select-hover-line-color: var(--md-sys-color-primary)
+  mdc-select-dropdown-icon-color: var(--md-sys-color-on-surface-variant)
+  mdc-text-field-ink-color: var(--md-sys-color-on-surface)
+  mdc-text-field-label-ink-color: var(--md-sys-color-on-surface-variant)
+  mdc-text-field-fill-color: rgba(from var(--md-sys-color-surface-container-highest) r g b / 0.6)
+  table-row-alternative-background-color: var(--md-sys-color-surface-container-high)
+  mdc-text-field-idle-line-color: var(--md-sys-color-on-surface-variant)
+  mdc-text-field-hover-line-color: var(--md-sys-color-primary)
+
+  md-menu-container-color: rgba(from var(--md-sys-color-surface-container-low) r g b / 0.5) # surface-container
+  md-menu-item-label-text-size: var(--md-sys-typescale-body-large-size)
+  md-menu-item-label-text-line-height: var(--md-sys-typescale-body-large-line-height)
+  md-menu-item-label-text-weight: var(--md-sys-typescale-body-large-weight)
+  mdc-list-item-graphic-margin: 16px
+  mdc-menu-item-height: 56px
+
+  # Editors
+  code-editor-background-color: var(--md-sys-color-surface-container)
+  codemirror-meta: var(--md-sys-color-on-surface)
+  codemirror-property: var(--md-sys-color-primary)
+  codemirror-atom: var(--md-sys-color-primary)
+  code-editor-gutter-color: var(--md-sys-color-tertiary-container)
+
+  # Bubble Card
+  bubble-accent-color: var(--md-sys-color-primary) # active buttons & active sub-buttons
+  bubble-select-arrow-background-color: transparent # button for a dropdown
+  bubble-select-list-item-accent-color: var(--md-sys-color-tertiary-container)
+  bubble-sub-button-background-color: none # inactive sub-buttons
+  bubble-main-background-color: var(--ha-card-background) # surface-container-highest
+  bubble-pop-up-main-background-color: rgba(from var(--md-sys-color-surface-container-low) r g b / 0.5) # surface-container
+  bubble-pop-up-border-radius: var(--ha-card-border-radius) # shape-corner-extra-large
+
+  bubble-backdrop-background-color: rgba(from var(--md-sys-color-scrim) r g b / 0.2)
+  bubble-backdrop-filter: blur(8px)
+  bubble-border-radius: var(--ha-card-border-radius) # force this just in case (also effects icons)
+  bubble-icon-background-color: var(--ha-card-background) # also effects inactive sub-buttons (if not set)
+  bubble-select-list-background-color: var(--md-sys-color-surface-container-low)
+  bubble-line-background-color: var(--md-sys-color-outline) # divider
+  bubble-select-border: none
+  bubble-sub-slider-background-color: var(--md-sys-color-on-tertiary-container)
+
+  # Xiaomi Vacuum Map Card
+  map-card-primary-color: var(--md-sys-color-primary-container)
+  map-card-primary-text-color: var(--md-sys-color-on-primary-container)
+  map-card-secondary-color: var(--md-sys-color-secondary-container)
+  map-card-secondary-text-color: var(--md-sys-color-on-secondary-container)
+  map-card-tertiary-color: var(--md-sys-color-tertiary-container)
+  map-card-tertiary-text-color: var(--md-sys-color-on-tertiary-container)
+  map-card-zoomer-background: var(--md-sys-color-surface-container-highest)
+
+HA Flipped:
+  <<: *uix-var-config
+  <<: *flipped-config
+  <<: *har-config
+
+HA Flipped - NO MOD:
+  <<: *flipped-config
+  <<: *har-config
